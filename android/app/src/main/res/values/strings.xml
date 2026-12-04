@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">小小探索家</string>
+    <string name="splash_title">小小探索家</string>
+    <string name="splash_subtitle">星瞳AI · 拍一拍，发现世界</string>
+    <string name="splash_hint">正在唤醒小精灵芽芽…</string>
+    <string name="error_title">页面没有加载出来</string>
+    <string name="error_hint">可以点下面按钮重试，或检查手机存储空间。</string>
+    <string name="retry">再试一次</string>
+    <string name="settings_title">服务器设置</string>
+    <string name="settings_desc">手机和电脑连同一个 Wi-Fi，填写电脑上运行 app_v2.py 的地址。留空则进入「演示模式」，不用服务器也能体验全部界面。</string>
+    <string name="settings_hint">例如 192.168.1.5:5000</string>
+    <string name="test_connection">测试连接</string>
+    <string name="save_reload">保存并重载</string>
+    <string name="demo_mode">演示模式</string>
+    <string name="cancel">取消</string>
+    <string name="settings_open">打开服务器设置</string>
+    <string name="back_again_exit">再按一次返回键退出</string>
+    <string name="camera_denied">没有相机权限，请在系统设置里允许相机后重试</string>
+</resources>

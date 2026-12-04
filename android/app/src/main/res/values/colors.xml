@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="forest_deep">#102B20</color>
+    <color name="leaf">#133C2B</color>
+    <color name="leaf_light">#1E5540</color>
+    <color name="cream">#F9F4DF</color>
+    <color name="amber">#FFD56E</color>
+    <color name="pink">#FF9FB8</color>
+    <color name="mint">#8FD5C5</color>
+    <color name="white_40">#66FFFFFF</color>
+    <color name="white_20">#33FFFFFF</color>
+</resources>

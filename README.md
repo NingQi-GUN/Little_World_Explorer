@@ -31,3 +31,13 @@ AI 模型：Ultralytics YOLOv8n + 智谱 GLM-4 API。
 模型限制：YOLOv8n 仅支持 COCO 80 类，真实拍摄效果最佳。
 设备兼容：受浏览器安全策略限制，手机非 HTTPS 不支持实时预览。
 隐私保护：数据仅保存在 localStorage，不上传服务器，保障隐私。
+
+## 📱 安卓版 App（新增）
+
+`android/` 目录是「小小探索家」的安卓版本：WebView 壳 + 原生相机 / 相册 / 系统语音播报，
+业务代码与 Web 版完全共用，后端 `app_v2.py` 一行都不用改。
+
+- 安装包：`android/apk/LittleExplorer-1.0.0.apk`
+- 手机与电脑连同一个 Wi-Fi，打开 App 点右上角小齿轮，填 `电脑IP:5000`
+- 没开服务器时可以点「演示模式」直接体验完整流程
+- 构建方式与实现细节见 [android/README.md](android/README.md)

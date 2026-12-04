@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 小爪印：掌垫 + 四个脚趾，和「小小探索家」的动物主题呼应 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M27,70a27,22 0 1,0 54,0a27,22 0 1,0 -54,0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M24,44a10,13 0 1,0 20,0a10,13 0 1,0 -20,0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M38,30a10,13 0 1,0 20,0a10,13 0 1,0 -20,0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M56,30a10,13 0 1,0 20,0a10,13 0 1,0 -20,0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M70,44a10,13 0 1,0 20,0a10,13 0 1,0 -20,0" />
+</vector>
