@@ -4,6 +4,7 @@ from ultralytics import YOLO
 from pathlib import Path
 import os, re, json, uuid, requests
 from dotenv import load_dotenv
+from rag import search
 
 load_dotenv()
 
@@ -41,11 +42,20 @@ KID_WHITELIST = {
 ALL_CN_LABELS = sorted(set(KID_WHITELIST.values()))
 
 
-def get_glm_story(label_cn, category_cn=None):
+def get_glm_story(label_cn, category_cn=None, question=None):
+    cards = search(question or (label_cn + " " + (category_cn or "")))
+    if not cards:
+        return {
+            "title": "我还不知道",
+            "paragraphs": ["这个我还没学到。等我查过资料，再讲给你听，好不好？"],
+            "funFacts": [],
+            "sources": []
+        }
     fallback = {
         "title": "找到了" + label_cn + "！",
         "paragraphs": ["你找到了" + label_cn + "，真棒！"],
-        "funFacts": []
+        "funFacts": [],
+        "sources": [{"id": c["id"], "topic": c["topic"], "source": c["source"]} for c in cards]
     }
     api_key = os.getenv("GLM_API_KEY")
     if not api_key or api_key == "先空着":
@@ -54,10 +64,13 @@ def get_glm_story(label_cn, category_cn=None):
 
     url = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
     headers = {"Authorization": "Bearer " + api_key, "Content-Type": "application/json"}
+    refs = "\n".join("- 【" + c["id"] + "】" + c["fact"] for c in cards)
     prompt = (
         "你是温柔亲切的少儿自然科普向导。今天小朋友的寻宝任务是【" + label_cn + "】"
-        "（属于" + (category_cn or "物品") + "类）。请对4-8岁小朋友说一段话："
-        "先用惊喜语气恭喜找到它，再讲故事般介绍它的样子和有趣知识，最后问一个互动小问题。\n"
+        "（属于" + (category_cn or "物品") + "类）。\n"
+        "【参考资料】以下是你唯一可以使用的知识，不许使用资料以外的内容：\n" + refs + "\n"
+        "请对4-8岁小朋友说一段话：先用惊喜语气恭喜找到它，再用资料里的知识讲故事般介绍，"
+        "最后问一个互动小问题。资料没写到的一律不许编；资料不够就用现有的说。\n"
         "严格只输出JSON（不要markdown、不要任何解释文字），格式如下：\n"
         '{"title":"简短标题不超过12字","paragraphs":["第一段不超过60字","第二段不超过60字"],'
         '"funFacts":["趣味小知识1","趣味小知识2"]}\n'
@@ -84,6 +97,7 @@ def get_glm_story(label_cn, category_cn=None):
             story["paragraphs"] = ["你找到了" + label_cn + "。"]
         if not isinstance(story["funFacts"], list):
             story["funFacts"] = []
+        story["sources"] = [{"id": c["id"], "topic": c["topic"], "source": c["source"]} for c in cards]
         return story
     except Exception as e:
         app.logger.warning("GLM 失败或解析失败: " + str(e))
@@ -171,6 +185,7 @@ def recognize():
             "detectedLabel": detected_label,
             "confidence": round(confidence, 3),
             "story": story,
+            "sources": (story or {}).get("sources", []),
             "narrationUrl": None
         })
 
