@@ -78,10 +78,21 @@ def decide(label="小猫", story=None, sources=None, question=None, allow_dex=Tr
             '只能输出 JSON：{"tools":[{"name":"工具名","args":{...}}]}，可以调 1-3 个。'
         )
         try:
-            r = requests.post(API, headers={"Authorization": "Bearer " + key},
-                              json={"model": "glm-4-flash", "messages": [{"role": "user", "content": prompt}],
-                                    "temperature": 0.3}, timeout=15)
-            r.raise_for_status()
+            r = None
+            last = None
+            for _ in range(2):
+                try:
+                    r = requests.post(API, headers={"Authorization": "Bearer " + key},
+                                      json={"model": "glm-4-flash",
+                                            "messages": [{"role": "user", "content": prompt}],
+                                            "temperature": 0.3}, timeout=15)
+                    r.raise_for_status()
+                    break
+                except Exception as e:
+                    last = e
+                    r = None
+            if r is None:
+                raise last
             c = r.text and r.json()["choices"][0]["message"]["content"].strip()
             c = re.sub(r"^```(?:json)?\s*", "", c)
             c = re.sub(r"\s*```$", "", c)

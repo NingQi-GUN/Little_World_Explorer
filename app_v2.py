@@ -42,6 +42,19 @@ KID_WHITELIST = {
 ALL_CN_LABELS = sorted(set(KID_WHITELIST.values()))
 
 
+def _post_json(url, headers, payload, timeout=10, tries=2):
+    """带重试的 POST：网络抖动重试一次，仍失败就抛出去交给上层兜底。"""
+    last = None
+    for _ in range(tries):
+        try:
+            r = requests.post(url, headers=headers, json=payload, timeout=timeout)
+            r.raise_for_status()
+            return r
+        except Exception as e:
+            last = e
+    raise last
+
+
 def get_glm_story(label_cn, category_cn=None, question=None):
     cards = search(question or (label_cn + " " + (category_cn or "")))
     if not cards:
@@ -87,8 +100,7 @@ def get_glm_story(label_cn, category_cn=None, question=None):
         "temperature": 0.8
     }
     try:
-        resp = requests.post(url, headers=headers, json=payload, timeout=10)
-        resp.raise_for_status()
+        resp = _post_json(url, headers, payload, timeout=10, tries=2)
         content = resp.json()["choices"][0]["message"]["content"].strip()
         content = re.sub(r"^```(?:json)?\s*", "", content)
         content = re.sub(r"\s*```$", "", content)
