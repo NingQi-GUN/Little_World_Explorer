@@ -53,9 +53,15 @@ def explore_steps(image_path, question=None):
     steps.append("④ 讲故事：" + str(story.get("title")))
     steps.append("   正文：" + "".join(story.get("paragraphs", []))[:60] + "...")
     steps.append("   出处：" + str([s["id"] for s in (story.get("sources") or [])] or "-"))
-    steps.append("⑤ 工具：该调 add_to_dex(小猫) 点亮图鉴；该调 make_report(本次探索)")
+    import json as _json
+
+    import tools
+    calls = tools.decide("小猫", story, story.get("sources"), question)
+    for c in calls:
+        brief = c.get("result", c.get("error"))
+        steps.append("⑤ 工具：" + str(c.get("name")) + " -> " + _json.dumps(brief, ensure_ascii=False)[:90])
     return {"steps": steps, "decision": "NONE", "conf": conf,
-            "cards": [c["id"] for c in cards], "story": story}
+            "cards": [c["id"] for c in cards], "story": story, "toolCalls": calls}
 
 
 if __name__ == "__main__":

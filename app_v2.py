@@ -136,7 +136,7 @@ def recognize():
         file.save(str(save_path))
 
         try:
-            results = model(str(save_path), conf=0.35)
+            results = model(str(save_path), conf=0.15)
         except Exception as e:
             app.logger.error("YOLO 推理失败: " + str(e))
             return jsonify({
@@ -160,6 +160,14 @@ def recognize():
                 unique_objects.append(obj)
                 seen_labels.add(obj["label"])
 
+        max_conf = max((o["confidence"] for o in unique_objects), default=0.0)
+        if max_conf >= 0.80:
+            tier = "sure"
+        elif max_conf >= 0.40:
+            tier = "guess"
+        else:
+            tier = "unsure"
+
         matched = bool(target_name) and (target_name in seen_labels)
         if matched:
             detected_label = target_name
@@ -175,7 +183,10 @@ def recognize():
                 detected_label = "神秘的东西"
                 confidence = 0.0
 
-        if matched:
+        if tier == "unsure":
+            story = None
+            comment = "我有点看不清，能再拍一张吗？"
+        elif matched:
             story = get_glm_story(target_name, category_name)
             comment = story["title"] + "。" + "".join(story["paragraphs"])
         else:
@@ -185,6 +196,9 @@ def recognize():
             else:
                 comment = "你看见了" + detected_label + "。"
 
+        if tier == "guess" and story:
+            comment = "我猜——" + comment
+
         return jsonify({
             "success": True,
             "objects": unique_objects,
@@ -192,6 +206,8 @@ def recognize():
             "matched": matched,
             "detectedLabel": detected_label,
             "confidence": round(confidence, 3),
+            "maxConf": round(max_conf, 3),
+            "tier": tier,
             "story": story,
             "sources": (story or {}).get("sources", []),
             "narrationUrl": None
