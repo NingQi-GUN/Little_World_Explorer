@@ -122,6 +122,7 @@ def get_glm_story(label_cn, category_cn=None, question=None):
     except Exception as e:
         app.logger.warning("GLM 失败或解析失败: " + str(e))
         fallback["paragraphs"] = ["这是" + label_cn + "。（AI 解说暂时不可用，请检查 API Key 或网络）"]
+        fallback["sources"] = []
         return fallback
 
 
