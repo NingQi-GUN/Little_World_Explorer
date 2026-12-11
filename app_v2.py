@@ -204,6 +204,31 @@ def recognize():
             pass
 
 
+@app.route("/api/explore", methods=["POST"])
+def explore_api():
+    question = (request.form.get("question") or "").strip()
+    file = None
+    for k in ("image", "file"):
+        if k in request.files:
+            file = request.files[k]
+            break
+    if not file or not file.filename:
+        return jsonify({"success": False, "error": "没有收到图片字段"}), 400
+
+    save_path = UPLOAD_DIR / (uuid.uuid4().hex + ".jpg")
+    try:
+        file.save(str(save_path))
+        from explore import explore_steps
+        out = explore_steps(str(save_path), question or None)
+        out["success"] = True
+        return jsonify(out)
+    finally:
+        try:
+            save_path.unlink(missing_ok=True)
+        except Exception:
+            pass
+
+
 @app.route("/api/health", methods=["GET"])
 def health():
     key = os.getenv("GLM_API_KEY")

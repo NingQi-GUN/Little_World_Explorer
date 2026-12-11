@@ -1,10 +1,5 @@
 # -*- coding: utf-8 -*-
-"""T09：探索流程五步骨架（先只打印结果，不接前端）
-
-跑法（必须在 D:\\chuanzhibei 下）：
-    python explore.py eval\\images\\cat_001.jpg
-    python explore.py eval\\images\\neg_001.jpg
-    python explore.py eval\\images\\cat_001.jpg 猫几岁了
+"""探索流程五步（T09 骨架 + T10 接口共用）
 
 五步 + 两个决策点（见手册 4.4）：
   ① 拍照  ② 识别 ├─ conf≥0.6 继续 └─ <0.6 【决策A】请孩子再拍
@@ -20,46 +15,56 @@ import app_v2
 from rag import search
 
 CONF_FLOOR = 0.15   # 低阈值，只为把"真实置信度"取出来
-CONF_GATE = 0.6     # T11 的认怂线
+CONF_GATE = 0.6     # 临时值；T11 用 eval/conf_scan.csv 的结论改成 0.40 / 0.80 分级
 
 
-def explore(image_path, question=None):
-    print("=" * 62)
-    print("① 拍照：", image_path)
-    print("   问题：", question or "（没问问题，只想听听它是什么）")
-
-    if not Path(image_path).exists():
-        print("   文件不存在，结束")
-        return
-
-    results = app_v2.model(image_path, conf=CONF_FLOOR)
-    cat_conf = 0.0
+def max_cat_conf(image_path):
+    results = app_v2.model(str(image_path), conf=CONF_FLOOR)
+    conf = 0.0
     for box in results[0].boxes:
         if app_v2.model.names[int(box.cls)] == "cat":
-            cat_conf = max(cat_conf, float(box.conf))
+            conf = max(conf, float(box.conf))
+    return round(conf, 3)
 
-    print("② 识别：cat 最高置信度 %.3f" % cat_conf)
-    if cat_conf < CONF_GATE:
-        print("   【决策A】看不清 → 请孩子再拍一张（不猜、不编）")
-        print("   本路径结束，不生成故事")
-        return
+
+def explore_steps(image_path, question=None):
+    """返回结构化结果，供 CLI 打印或 /api/explore 返回 JSON。"""
+    steps = []
+    steps.append("① 拍照：" + str(image_path))
+    steps.append("   问题：" + (question or "（没问问题，只想听听它是什么）"))
+
+    if not Path(image_path).exists():
+        steps.append("   文件不存在，结束")
+        return {"steps": steps, "decision": "ERROR", "conf": 0.0, "cards": [], "story": None}
+
+    conf = max_cat_conf(image_path)
+    steps.append("② 识别：cat 最高置信度 %.3f" % conf)
+    if conf < CONF_GATE:
+        steps.append("   【决策A】看不清 → 请孩子再拍一张（不猜、不编）")
+        return {"steps": steps, "decision": "A", "conf": conf, "cards": [], "story": None}
 
     cards = search(question or "小猫 猫 特点")
-    print("③ 检索：命中 %d 条 %s" % (len(cards), [c["id"] for c in cards] or "-"))
+    steps.append("③ 检索：命中 %d 条 %s" % (len(cards), [c["id"] for c in cards] or "-"))
     if not cards:
-        print("   【决策B】查不到 → 承认不知道，并记入待查清单")
-        print("   本路径结束，不生成故事")
-        return
+        steps.append("   【决策B】查不到 → 承认不知道，并记入待查清单")
+        return {"steps": steps, "decision": "B", "conf": conf, "cards": [], "story": None}
 
     story = app_v2.get_glm_story("小猫", "动物", question=question)
-    print("④ 讲故事：", story.get("title"))
-    print("   正文：", "".join(story.get("paragraphs", []))[:60], "...")
-    print("   出处：", [s["id"] for s in (story.get("sources") or [])] or "-")
-    print("⑤ 工具：该调 add_to_dex(小猫) 点亮图鉴；该调 make_report(本次探索)")
+    steps.append("④ 讲故事：" + str(story.get("title")))
+    steps.append("   正文：" + "".join(story.get("paragraphs", []))[:60] + "...")
+    steps.append("   出处：" + str([s["id"] for s in (story.get("sources") or [])] or "-"))
+    steps.append("⑤ 工具：该调 add_to_dex(小猫) 点亮图鉴；该调 make_report(本次探索)")
+    return {"steps": steps, "decision": "NONE", "conf": conf,
+            "cards": [c["id"] for c in cards], "story": story}
 
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("用法：python explore.py <图片路径> [问题]")
         sys.exit(0)
-    explore(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
+    out = explore_steps(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
+    print("=" * 62)
+    for line in out["steps"]:
+        print(line)
+    print("=" * 62)
+    print("决策：", out["decision"], " 置信度：", out["conf"])
