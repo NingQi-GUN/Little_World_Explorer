@@ -66,7 +66,7 @@ def dispatch(name, args=None):
     return {"error": "未知工具：" + str(name)}
 
 
-def decide(label="小猫", story=None, sources=None, question=None):
+def decide(label="小猫", story=None, sources=None, question=None, allow_dex=True):
     """让模型自己决定调哪个工具；失败就退回默认（点亮 + 报告）。"""
     key = os.getenv("GLM_API_KEY")
     plan = None
@@ -91,6 +91,10 @@ def decide(label="小猫", story=None, sources=None, question=None):
     if not plan:
         plan = [{"name": "add_to_dex", "args": {"label": label}},
                 {"name": "make_report", "args": {"label": label, "story": story, "sources": sources}}]
+    if not allow_dex:
+        plan = [c for c in plan if (c or {}).get("name") != "add_to_dex"]
+        if not plan:
+            plan = [{"name": "make_report", "args": {"label": label}}]
 
     results = []
     for call in plan[:3]:

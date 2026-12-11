@@ -15,7 +15,8 @@ import app_v2
 from rag import search
 
 CONF_FLOOR = 0.15   # 低阈值，只为把"真实置信度"取出来
-CONF_GATE = 0.6     # 临时值；T11 用 eval/conf_scan.csv 的结论改成 0.40 / 0.80 分级
+SURE = 0.80         # 与 app_v2 一致：≥0.80 肯定语气并点亮
+GUESS = 0.40        # 0.40–0.80 用"我猜"，不点亮；<0.40 认怂
 
 
 def max_cat_conf(image_path):
@@ -38,10 +39,11 @@ def explore_steps(image_path, question=None):
         return {"steps": steps, "decision": "ERROR", "conf": 0.0, "cards": [], "story": None}
 
     conf = max_cat_conf(image_path)
-    steps.append("② 识别：cat 最高置信度 %.3f" % conf)
-    if conf < CONF_GATE:
+    tier = "sure" if conf >= SURE else ("guess" if conf >= GUESS else "unsure")
+    steps.append("② 识别：cat 最高置信度 %.3f（%s）" % (conf, tier))
+    if tier == "unsure":
         steps.append("   【决策A】看不清 → 请孩子再拍一张（不猜、不编）")
-        return {"steps": steps, "decision": "A", "conf": conf, "cards": [], "story": None}
+        return {"steps": steps, "decision": "A", "conf": conf, "tier": tier, "cards": [], "story": None}
 
     cards = search(question or "小猫 猫 特点")
     steps.append("③ 检索：命中 %d 条 %s" % (len(cards), [c["id"] for c in cards] or "-"))
@@ -50,17 +52,18 @@ def explore_steps(image_path, question=None):
         return {"steps": steps, "decision": "B", "conf": conf, "cards": [], "story": None}
 
     story = app_v2.get_glm_story("小猫", "动物", question=question)
-    steps.append("④ 讲故事：" + str(story.get("title")))
+    guess_prefix = "（我猜）" if tier == "guess" else ""
+    steps.append("④ 讲故事：" + guess_prefix + str(story.get("title")))
     steps.append("   正文：" + "".join(story.get("paragraphs", []))[:60] + "...")
     steps.append("   出处：" + str([s["id"] for s in (story.get("sources") or [])] or "-"))
     import json as _json
 
     import tools
-    calls = tools.decide("小猫", story, story.get("sources"), question)
+    calls = tools.decide("小猫", story, story.get("sources"), question, allow_dex=(tier == "sure"))
     for c in calls:
         brief = c.get("result", c.get("error"))
         steps.append("⑤ 工具：" + str(c.get("name")) + " -> " + _json.dumps(brief, ensure_ascii=False)[:90])
-    return {"steps": steps, "decision": "NONE", "conf": conf,
+    return {"steps": steps, "decision": "NONE", "conf": conf, "tier": tier,
             "cards": [c["id"] for c in cards], "story": story, "toolCalls": calls}
 
 
