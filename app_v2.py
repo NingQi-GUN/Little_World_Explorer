@@ -65,13 +65,17 @@ def get_glm_story(label_cn, category_cn=None, question=None):
     url = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
     headers = {"Authorization": "Bearer " + api_key, "Content-Type": "application/json"}
     refs = "\n".join("- 【" + c["id"] + "】" + c["fact"] for c in cards)
+    unknown_json = '{"title":"我还不知道","paragraphs":["这个我还没学到。等我查过资料，再讲给你听，好不好？"],"funFacts":[]}'
     prompt = (
         "你是温柔亲切的少儿自然科普向导。今天小朋友的寻宝任务是【" + label_cn + "】"
         "（属于" + (category_cn or "物品") + "类）。\n"
+        "小朋友的问题是：【" + (question or ("给我讲讲" + label_cn)) + "】\n"
         "【参考资料】以下是你唯一可以使用的知识，不许使用资料以外的内容：\n" + refs + "\n"
-        "请对4-8岁小朋友说一段话：先用惊喜语气恭喜找到它，再用资料里的知识讲故事般介绍，"
-        "最后问一个互动小问题。资料没写到的一律不许编；资料不够就用现有的说。\n"
-        "严格只输出JSON（不要markdown、不要任何解释文字），格式如下：\n"
+        "请对4-8岁小朋友说一段话：先用惊喜语气回应，再用资料里的知识讲故事般介绍，"
+        "最后问一个互动小问题。资料没写到的一律不许编。\n"
+        "【重要】如果参考资料答不了小朋友的问题，就不要硬答，只输出下面这一行 JSON：\n"
+        + unknown_json + "\n"
+        "否则严格只输出JSON（不要markdown、不要任何解释文字），格式如下：\n"
         '{"title":"简短标题不超过12字","paragraphs":["第一段不超过60字","第二段不超过60字"],'
         '"funFacts":["趣味小知识1","趣味小知识2"]}\n'
         "所有字段必填，总字数不超过150字。"
@@ -97,7 +101,10 @@ def get_glm_story(label_cn, category_cn=None, question=None):
             story["paragraphs"] = ["你找到了" + label_cn + "。"]
         if not isinstance(story["funFacts"], list):
             story["funFacts"] = []
-        story["sources"] = [{"id": c["id"], "topic": c["topic"], "source": c["source"]} for c in cards]
+        if story.get("title", "").strip() == "我还不知道":
+            story["sources"] = []
+        else:
+            story["sources"] = [{"id": c["id"], "topic": c["topic"], "source": c["source"]} for c in cards]
         return story
     except Exception as e:
         app.logger.warning("GLM 失败或解析失败: " + str(e))
