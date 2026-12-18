@@ -32,7 +32,7 @@ for c in KB:
         "id": c["id"],
         "question": q,
         "title": story.get("title", ""),
-        "story": "".join(story.get("paragraphs", []))[:120],
+        "story": "".join(story.get("paragraphs", [])),
         "sources": ",".join(s["id"] for s in (story.get("sources") or [])),
         "score": "",
     })
