@@ -13,6 +13,7 @@ UPLOAD_DIR = BASE_DIR / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
 
 app = Flask(__name__)
+app.json.ensure_ascii = False
 CORS(app, resources={r"/api/*": {"origins": "*"}})
 model = YOLO("yolov8n.pt")
 
