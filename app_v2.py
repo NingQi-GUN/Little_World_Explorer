@@ -121,6 +121,9 @@ def get_glm_story(label_cn, category_cn=None, question=None):
             story["sources"] = []
         else:
             story["sources"] = [{"id": c["id"], "topic": c["topic"], "source": c["source"]} for c in cards]
+            story.setdefault("paragraphs", []).append(
+                "出处：" + "、".join(c["id"] + " " + c["topic"] for c in cards)
+            )
         return story
     except Exception as e:
         app.logger.warning("GLM 失败或解析失败: " + str(e))
@@ -214,6 +217,9 @@ def recognize():
 
         if tier == "guess" and story:
             comment = "我猜——" + comment
+            paras = story.get("paragraphs") or []
+            if paras:
+                story["paragraphs"] = ["我猜——" + paras[0]] + paras[1:]
 
         return jsonify({
             "success": True,
@@ -278,7 +284,13 @@ def list_targets():
 
 @app.route("/")
 def index():
-    return send_file("index.html")
+    gz = BASE_DIR / "index.html.gz"
+    if "gzip" in (request.headers.get("Accept-Encoding") or "") and gz.exists():
+        resp = send_file(str(gz), mimetype="text/html")
+        resp.headers["Content-Encoding"] = "gzip"
+        resp.headers["Vary"] = "Accept-Encoding"
+        return resp
+    return send_file(str(BASE_DIR / "index.html"))
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)
