@@ -40,6 +40,7 @@ KID_WHITELIST = {
 }
 
 ALL_CN_LABELS = sorted(set(KID_WHITELIST.values()))
+LAST_USAGE = {}
 
 
 def _post_json(url, headers, payload, timeout=10, tries=2):
@@ -101,7 +102,9 @@ def get_glm_story(label_cn, category_cn=None, question=None):
     }
     try:
         resp = _post_json(url, headers, payload, timeout=10, tries=2)
-        content = resp.json()["choices"][0]["message"]["content"].strip()
+        body = resp.json()
+        LAST_USAGE.update(body.get("usage") or {})
+        content = body["choices"][0]["message"]["content"].strip()
         content = re.sub(r"^```(?:json)?\s*", "", content)
         content = re.sub(r"\s*```$", "", content)
         story = json.loads(content)
