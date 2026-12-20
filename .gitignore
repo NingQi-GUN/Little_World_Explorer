@@ -10,4 +10,5 @@ env/
 runs/
 uploads/
 .DS_Store
-Thumbs.dbeval/_raw/
+Thumbs.db
+eval/_raw/
