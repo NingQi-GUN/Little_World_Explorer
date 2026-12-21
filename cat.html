@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#133c2b">
-<title>小小探索家 · 寻找小猫</title>
+<title>小小探索家 · 遇见一只小猫</title>
 <style>
   :root{
     --cream:#fdf8ec; --ink:#1d3327; --muted:#66796d; --line:#e6dfcb;
@@ -62,7 +62,7 @@
   .view{animation:rise .4s ease both}
   .view[hidden]{display:none}
 
-  .hero{position:relative;border-radius:var(--radius);padding:clamp(26px,5vw,56px) clamp(18px,5vw,56px);
+  .hero{position:relative;border-radius:200px 200px 40px 40px;padding:clamp(26px,5vw,56px) clamp(18px,5vw,56px);
     background:linear-gradient(160deg,#fffdf7 0%,#f6f0de 100%);
     box-shadow:0 34px 90px rgba(0,0,0,.42), inset 0 1px 0 #fff;text-align:center;overflow:hidden}
   .hero::after{content:"";position:absolute;left:-15%;right:-15%;bottom:-45%;height:55%;
@@ -201,6 +201,14 @@
   #boot canvas{width:min(360px,70vw);height:min(360px,70vw)}
   .fade-in{animation:rise .5s ease both}
 
+  .hero-deco{position:absolute;font-size:44px;opacity:.9;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25));z-index:3;animation:bob 4s ease-in-out infinite}
+  .hero-deco.d1{left:-14px;top:-22px;font-size:56px;transform:rotate(-18deg);animation-delay:.4s}
+  .hero-deco.d2{right:-10px;top:40%;font-size:46px;animation-delay:1.2s}
+  .hero-deco.d3{left:-18px;bottom:18%;font-size:40px;transform:rotate(12deg);animation-delay:.8s}
+  .hero-deco.d4{right:6%;bottom:-24px;font-size:50px;animation-delay:1.8s}
+  .hero-vine{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-size:26px;letter-spacing:8px;opacity:.9;z-index:3;pointer-events:none}
+  .result-top{display:flex;justify-content:flex-start;margin-bottom:6px}
+  .result-top .btn{background:#f3eedd}
   @media (max-width:700px){
     .upload-opts{grid-template-columns:1fr}
     .hero{padding:26px 18px}
@@ -248,12 +256,12 @@
   <!-- 主页面 -->
   <section id="view-home" class="view">
     <div class="hero">
-      <span class="badge-line">🌼 小精灵芽芽的寻宝地图 · 只做小猫</span>
+      <span class="badge-line">🌼 芽芽的寻宝地图 · 小猫的秘密</span>
       <div><span class="mascot" aria-hidden="true">🐱</span><span class="speech">吱呀，我是芽芽！一起去找小猫吧～</span></div>
-      <h1>寻找小猫</h1>
+      <h1>遇见一只小猫</h1>
       <p class="clue">找一找谁走路轻轻的，长着胡须，还会喵喵叫。<br>拍下它，听一个带出处的小故事，再问一句「为什么」。</p>
       <div class="cta-row">
-        <button id="btn-start" class="btn big primary">开始探索 →</button>
+        <button id="btn-start" class="btn big primary">开始寻宝 →</button>
         <button id="btn-manual" class="btn big ghost">📖 翻页手册</button>
       </div>
       <div class="seasons" role="group" aria-label="换一个季节">
@@ -262,8 +270,13 @@
         <button class="season" data-season="autumn"><span class="e">🍁</span>秋 · 枫火秋声</button>
         <button class="season" data-season="winter"><span class="e">❄️</span>冬 · 雾杉秘境</button>
       </div>
-      <p class="hint">本版只研究小猫：拍到别的动物也能被认出来，只是不会讲它的故事。</p>
+      <p class="hint">芽芽只研究小猫——拍到别的动物也能认出来，只是不讲它的故事。</p>
     </div>
+    <span class="hero-vine" aria-hidden="true">🍃🍃🍃</span>
+    <span class="hero-deco d1" aria-hidden="true">🌿</span>
+    <span class="hero-deco d2" aria-hidden="true">🐾</span>
+    <span class="hero-deco d3" aria-hidden="true">🍄</span>
+    <span class="hero-deco d4" aria-hidden="true">🌼</span>
   </section>
 
   <!-- 识别中 -->
@@ -592,6 +605,7 @@
   // ---------- 渲染结果 ----------
   function renderResult(d){
     var box = $('#result-card');
+    var topBar = '<div class="result-top"><button class="btn small ghost" id="btn-top-home">← 回首页</button></div>';
     var story = d.story;
     var label = d.detectedLabel || '神秘的东西';
     var conf = Math.round((d.confidence || 0) * 100);
@@ -600,19 +614,20 @@
 
     if (!story) {
       if (label === '小猫' || tier === 'unsure') {
-        box.innerHTML = '<div class="result-head">' + photoHtml + '<span class="tier-badge unsure">🌫 看不清</span></div>' +
+        box.innerHTML = topBar + '<div class="result-head">' + photoHtml + '<span class="tier-badge unsure">🌫 看不清</span></div>' +
           '<h2>我有点看不清</h2>' +
           '<p class="sub">能再拍一张吗？把小猫拍得近一点、亮一点，我会看得更清楚。</p>' +
           '<div class="row"><button class="btn primary" id="btn-retry">📷 再拍一张</button>' +
           '<button class="btn ghost" id="btn-home">🏠 回首页</button></div>';
       } else {
-        box.innerHTML = '<div class="result-head">' + photoHtml + '<span class="tier-badge no">👀 我看见了' + esc(label) + '</span></div>' +
+        box.innerHTML = topBar + '<div class="result-head">' + photoHtml + '<span class="tier-badge no">👀 我看见了' + esc(label) + '</span></div>' +
           '<h2>这是' + esc(label) + '呀</h2>' +
           '<p class="sub">本版我只研究<strong>小猫</strong>，' + esc(label) + '的故事我还没学会。<br>我们再去找一只小猫吧。</p>' +
           '<div class="row"><button class="btn primary" id="btn-retry">📷 再拍一张</button>' +
           '<button class="btn ghost" id="btn-home">🏠 回首页</button></div>';
       }
       show('view-result');
+      var th2 = $('#btn-top-home'); if (th2) th2.addEventListener('click', goHome);
       $('#btn-retry').addEventListener('click', goHome);
       var h = $('#btn-home'); if (h) h.addEventListener('click', goHome);
       return;
@@ -642,6 +657,7 @@
 
     lastStoryText = [story.title || ''].concat(story.paragraphs || []).join('。');
     show('view-result');
+    var th = $('#btn-top-home'); if (th) th.addEventListener('click', goHome);
     speak(lastStoryText);
     $('#btn-replay').addEventListener('click', function(){ speak(lastStoryText); });
     $('#btn-run').addEventListener('click', function(){
