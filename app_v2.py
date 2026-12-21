@@ -125,6 +125,14 @@ def get_glm_story(label_cn, category_cn=None, question=None):
         if isinstance(used, list):
             used_ids = [str(x).strip().upper() for x in used if isinstance(x, str)]
             picked = [c for c in cards if c["id"] in used_ids] or cards
+        story_text = " ".join(
+            [str(story.get("title", ""))]
+            + [str(x) for x in story.get("paragraphs", [])]
+            + [str(x) for x in story.get("funFacts", [])]
+        )
+        relevant = [c for c in picked if any(k in story_text for k in c["keywords"])]
+        if relevant:
+            picked = relevant
         if story.get("title", "").strip() == "我还不知道":
             story["sources"] = []
         else:
