@@ -63,15 +63,23 @@
   .view[hidden]{display:none}
 
   #view-home{position:relative}
-  .ear{position:absolute;top:-34px;width:118px;height:84px;z-index:0;background:linear-gradient(160deg,#fffdf7,#f6f0de);clip-path:polygon(50% 0%,94% 100%,6% 100%);filter:drop-shadow(0 8px 12px rgba(0,0,0,.20))}
-  .ear::after{content:"";position:absolute;left:28%;right:28%;top:36%;bottom:4%;background:#f7c7d3;clip-path:polygon(50% 0%,100% 100%,0 100%)}
-  .ear.left{left:86px;transform:rotate(-9deg)}
-  .ear.right{right:86px;transform:rotate(9deg)}
-  .hero{position:relative;z-index:1;border-radius:54px 54px 44px 44px;padding:clamp(26px,5vw,56px) clamp(18px,5vw,56px);
-    background:linear-gradient(160deg,#fffdf7 0%,#f6f0de 100%);
-    box-shadow:0 34px 90px rgba(0,0,0,.42), inset 0 1px 0 #fff;text-align:center;overflow:hidden}
+  .hero{position:relative;z-index:1;border-radius:32px;padding:clamp(34px,5vw,54px) clamp(18px,5vw,56px) clamp(30px,4vw,46px);
+    background:
+      radial-gradient(900px 380px at 50% 0%, rgba(185,231,105,.18), transparent 70%),
+      repeating-linear-gradient(180deg, rgba(31,74,49,.035) 0 1px, transparent 1px 34px),
+      linear-gradient(165deg,#fffdf7 0%,#f8f1df 100%);
+    border:1px solid #e7dcc0;
+    box-shadow:0 30px 80px rgba(0,0,0,.42), inset 0 0 0 8px rgba(255,255,255,.6), inset 0 0 0 9px rgba(185,231,105,.38);
+    text-align:center;overflow:hidden}
   .hero::after{content:"";position:absolute;left:-15%;right:-15%;bottom:-45%;height:55%;
-    background:radial-gradient(closest-side, rgba(185,231,105,.38), transparent);pointer-events:none}
+    background:radial-gradient(closest-side, rgba(185,231,105,.30), transparent);pointer-events:none}
+  .ribbon{position:absolute;top:-1px;right:54px;z-index:2;color:#fff;font-size:12.5px;letter-spacing:1px;
+    padding:11px 14px 22px;background:linear-gradient(180deg,#3f8f58,#23603a);
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);box-shadow:0 8px 16px rgba(0,0,0,.18)}
+  .corner-fold{position:absolute;right:0;bottom:0;width:62px;height:62px;pointer-events:none;z-index:2;
+    background:linear-gradient(135deg, rgba(0,0,0,0) 48%, #eadfc4 50%, #f6efdd 100%);
+    box-shadow:-4px -4px 10px rgba(0,0,0,.06)}
+  .paws{margin-top:8px;font-size:13px;letter-spacing:14px;opacity:.5;color:#3f7a4d;user-select:none}
   .badge-line{display:inline-flex;align-items:center;gap:8px;background:#eef6dc;border:1px solid #d9e7b9;
     color:#587a2a;border-radius:999px;padding:7px 14px;font-size:13px;letter-spacing:1px}
   .mascot{font-size:clamp(64px,11vw,108px);line-height:1;margin-top:10px;display:inline-block;animation:bob 3s ease-in-out infinite;
@@ -206,16 +214,15 @@
   #boot canvas{width:min(360px,70vw);height:min(360px,70vw)}
   .fade-in{animation:rise .5s ease both}
 
-  .title{margin:6px 0 4px;display:inline-block;font-family:"STKaiti","KaiTi","Kaiti SC","Kaiti TC","楷体","PingFang SC",serif;
-    font-size:clamp(40px,7.6vw,74px);font-weight:900;letter-spacing:2px;line-height:1.15;
-    color:#1d4a31}
-  .title .ch{display:inline-block;animation:letterBob 3.4s ease-in-out infinite;transform-origin:50% 100%;
-    background:linear-gradient(180deg,#59b874 0%,#23663f 52%,#0d2c1c 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    -webkit-text-stroke:1.4px rgba(255,255,255,.95);
-    filter:drop-shadow(0 4px 0 rgba(255,255,255,.9)) drop-shadow(0 12px 16px rgba(20,70,40,.26))}
-  @supports not ((-webkit-background-clip:text) or (background-clip:text)){ .title .ch{color:#1b4a31;background:none} }
-  @keyframes letterBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+  .title{margin:10px 0 2px;font-family:"STKaiti","KaiTi","Kaiti SC","Kaiti TC","楷体","Songti SC",serif;
+    font-size:clamp(40px,7.4vw,70px);font-weight:900;letter-spacing:3px;line-height:1.12;color:#1c4d31;
+    text-shadow:0 2px 0 #fff, 0 10px 14px rgba(20,60,35,.14)}
+  .title .ch{display:inline-block;opacity:0;animation:letterRise .62s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+  .title .ch.hot{color:#c96a1b;text-shadow:0 2px 0 #fff, 0 10px 14px rgba(160,80,10,.20)}
+  @keyframes letterRise{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+  .brush{display:block;width:min(430px,78%);height:16px;margin:2px auto 0;overflow:visible}
+  .brush path{stroke:#7abf4a;stroke-width:5.5;fill:none;stroke-linecap:round;stroke-dasharray:360;stroke-dashoffset:360;animation:drawLine .9s ease .55s forwards}
+  @keyframes drawLine{to{stroke-dashoffset:0}}
   .hero-deco{position:absolute;font-size:44px;opacity:.9;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25));z-index:3;animation:bob 4s ease-in-out infinite}
   .hero-deco.d1{left:-14px;top:-22px;font-size:56px;transform:rotate(-18deg);animation-delay:.4s}
   .hero-deco.d2{right:-10px;top:40%;font-size:46px;animation-delay:1.2s}
@@ -270,12 +277,15 @@
 <main>
   <!-- 主页面 -->
   <section id="view-home" class="view">
-    <span class="ear left" aria-hidden="true"></span>
-    <span class="ear right" aria-hidden="true"></span>
     <div class="hero">
+      <span class="ribbon">只研究小猫 · 30 个秘密</span>
       <span class="badge-line">🌼 芽芽的寻宝地图 · 小猫的秘密</span>
       <div><span class="mascot" aria-hidden="true">🐱</span><span class="speech">吱呀，我是芽芽！一起去找小猫吧～</span></div>
       <h1 id="hero-title" class="title" data-text="今天遇见小猫了吗？">今天遇见小猫了吗？</h1>
+      <svg class="brush" viewBox="0 0 340 18" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M6 11 C 70 5, 140 15, 172 9 S 272 5, 334 11"/>
+      </svg>
+      <div class="paws" aria-hidden="true">🐾 🐾 🐾</div>
       <p class="clue">找一找谁走路轻轻的，长着胡须，还会喵喵叫。<br>拍下它，听一个带出处的小故事，再问一句「为什么」。</p>
       <div class="cta-row">
         <button id="btn-start" class="btn big primary">开始寻宝 →</button>
@@ -288,6 +298,7 @@
         <button class="season" data-season="winter"><span class="e">❄️</span>冬 · 雾杉秘境</button>
       </div>
       <p class="hint">芽芽只研究小猫——拍到别的动物也能认出来，只是不讲它的故事。</p>
+      <span class="corner-fold" aria-hidden="true"></span>
     </div>
     <span class="hero-vine" aria-hidden="true">🍃🍃🍃</span>
     <span class="hero-deco d1" aria-hidden="true">🌿</span>
@@ -869,7 +880,8 @@
     if (!el) return;
     var txt = el.getAttribute('data-text') || el.textContent || '';
     el.innerHTML = txt.split('').map(function(ch, i){
-      return '<span class="ch" style="animation-delay:' + (i * 0.12).toFixed(2) + 's">' + esc(ch) + '</span>';
+      var hot = '小猫？'.indexOf(ch) >= 0 ? ' hot' : '';
+      return '<span class="ch' + hot + '" style="--d:' + (0.12 + i * 0.07).toFixed(2) + 's">' + esc(ch) + '</span>';
     }).join('');
   })();
 
