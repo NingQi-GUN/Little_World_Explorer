@@ -8,8 +8,7 @@
 <style>
   :root{
     --cream:#fdf8ec; --ink:#1d3327; --muted:#66796d; --line:#e6dfcb;
-    --radius:28px;
-    --acc:#b9e769; --acc2:#e2f6a8;
+    --radius:28px; --acc:#b9e769; --acc2:#e2f6a8;
   }
   body[data-season="spring"]{--bg1:#0f3325;--bg2:#1c5638;--glow:#2f7a4f;--acc:#b9e769;--acc2:#e2f6a8}
   body[data-season="summer"]{--bg1:#0d3a33;--bg2:#1a6355;--glow:#2a8a74;--acc:#8fe3b0;--acc2:#d2f7e2}
@@ -22,40 +21,32 @@
     margin:0; color:var(--ink);
     font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
     background:
-      radial-gradient(1100px 620px at 50% -12%, var(--glow) 0%, transparent 62%),
+      radial-gradient(1200px 700px at 50% -14%, var(--glow) 0%, transparent 62%),
       radial-gradient(900px 520px at 88% 112%, var(--bg1) 0%, transparent 62%),
       linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg1) 100%);
-    background-attachment:fixed; min-height:100vh; overflow-x:hidden;
-    transition:background .6s ease;
+    background-attachment:fixed; min-height:100vh; overflow-x:hidden; transition:background .6s ease;
   }
-  /* 背景：柔光 + 坡地 */
+
+  /* ---------- 背景：柔光 / 树叶 / 微光 / 蝴蝶 ---------- */
   .scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .scene .hill{position:absolute;left:-10%;right:-10%;bottom:-18%;height:46%;border-radius:50% 50% 0 0;
-    background:radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,.10), rgba(0,0,0,.20));filter:blur(1px)}
-  .lf{position:absolute;top:-8vh;font-size:22px;opacity:.8;will-change:transform;
-    animation:fall linear infinite, sway 3.2s ease-in-out infinite alternate}
-  .lf:nth-child(odd){animation-duration:17s, 2.6s}
-  .lf:nth-child(even){animation-duration:23s, 3.4s}
-  .lf:nth-child(1){left:4%;animation-delay:-2s,-1s;font-size:26px}
-  .lf:nth-child(2){left:14%;animation-delay:-9s,-2s;font-size:18px}
-  .lf:nth-child(3){left:23%;animation-delay:-4s,-.5s;font-size:22px}
-  .lf:nth-child(4){left:33%;animation-delay:-13s,-1.4s;font-size:16px}
-  .lf:nth-child(5){left:44%;animation-delay:-6s,-2.2s;font-size:28px}
-  .lf:nth-child(6){left:54%;animation-delay:-16s,-.8s;font-size:20px}
-  .lf:nth-child(7){left:63%;animation-delay:-8s,-1.8s;font-size:24px}
-  .lf:nth-child(8){left:72%;animation-delay:-11s,-2.6s;font-size:17px}
-  .lf:nth-child(9){left:81%;animation-delay:-3s,-1.2s;font-size:22px}
-  .lf:nth-child(10){left:89%;animation-delay:-14s,-2s;font-size:19px}
-  .lf:nth-child(11){left:95%;animation-delay:-7s,-.6s;font-size:25px}
-  .lf:nth-child(12){left:58%;animation-delay:-19s,-1.5s;font-size:18px}
-  @keyframes fall{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translateY(115vh) rotate(320deg)}}
-  @keyframes sway{0%{margin-left:-18px}100%{margin-left:18px}}
+  .scene .hill{position:absolute;left:-12%;right:-12%;bottom:-20%;height:48%;border-radius:50% 50% 0 0;
+    background:radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,.12), rgba(0,0,0,.22));filter:blur(1px)}
+  .scene .ray{position:absolute;left:-20%;top:-40%;width:70%;height:160%;
+    background:linear-gradient(100deg, transparent 0%, rgba(255,255,255,.05) 40%, transparent 70%);
+    transform:rotate(18deg);animation:ray 9s ease-in-out infinite alternate}
+  @keyframes ray{0%{transform:rotate(12deg) translateX(-4%)}100%{transform:rotate(22deg) translateX(6%)}}
+  .lf{position:absolute;top:-10vh;font-size:24px;opacity:.85;will-change:transform;user-select:none}
+  .lf{animation:fall linear infinite, sway ease-in-out infinite alternate}
+  @keyframes fall{0%{transform:translateY(-12vh) rotate(0deg)}100%{transform:translateY(118vh) rotate(380deg)}}
+  @keyframes sway{0%{margin-left:-22px}100%{margin-left:22px}}
+  .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;box-shadow:0 0 10px 2px rgba(255,255,255,.55);animation:tw 2.6s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.25)}}
+  .fly{position:absolute;font-size:22px;opacity:.85;animation:flyx linear infinite, bob 3.4s ease-in-out infinite}
+  @keyframes flyx{0%{transform:translateX(-8vw) translateY(0)}50%{transform:translateX(55vw) translateY(-6vh)}100%{transform:translateX(112vw) translateY(2vh)}}
   @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-  @keyframes scan{0%{top:0}100%{top:100%}}
   @keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-5px)}}
-  @keyframes shine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+  @keyframes scan{0%{top:0}100%{top:100%}}
 
   header.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;
     padding:16px clamp(14px,4vw,44px);flex-wrap:wrap}
@@ -71,15 +62,14 @@
   .view{animation:rise .4s ease both}
   .view[hidden]{display:none}
 
-  /* 主卡 */
-  .hero{position:relative;border-radius:var(--radius);padding:clamp(26px,5vw,54px) clamp(18px,5vw,56px);
+  .hero{position:relative;border-radius:var(--radius);padding:clamp(26px,5vw,56px) clamp(18px,5vw,56px);
     background:linear-gradient(160deg,#fffdf7 0%,#f6f0de 100%);
     box-shadow:0 34px 90px rgba(0,0,0,.42), inset 0 1px 0 #fff;text-align:center;overflow:hidden}
   .hero::after{content:"";position:absolute;left:-15%;right:-15%;bottom:-45%;height:55%;
     background:radial-gradient(closest-side, rgba(185,231,105,.38), transparent);pointer-events:none}
   .badge-line{display:inline-flex;align-items:center;gap:8px;background:#eef6dc;border:1px solid #d9e7b9;
     color:#587a2a;border-radius:999px;padding:7px 14px;font-size:13px;letter-spacing:1px}
-  .mascot{font-size:clamp(64px,11vw,104px);line-height:1;margin-top:10px;display:inline-block;animation:bob 3s ease-in-out infinite;
+  .mascot{font-size:clamp(64px,11vw,108px);line-height:1;margin-top:10px;display:inline-block;animation:bob 3s ease-in-out infinite;
     filter:drop-shadow(0 12px 16px rgba(0,0,0,.15))}
   .speech{display:inline-block;margin-left:10px;vertical-align:middle;background:#fff;border:1px solid var(--line);
     border-radius:16px;padding:8px 12px;font-size:13px;color:#5d7161;position:relative}
@@ -98,45 +88,46 @@
   .btn.small{padding:9px 15px;font-size:13px}
   .btn:disabled{opacity:.55;cursor:not-allowed}
   .hint{color:#8b9788;font-size:12.5px;margin-top:18px}
-
-  /* 四季 */
   .seasons{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}
   .season{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;
     cursor:pointer;color:#4f6355;font-family:inherit;display:inline-flex;gap:6px;align-items:center}
   .season.active{border-color:var(--acc);background:#f6fbe9;color:#2c4a1c;font-weight:700;box-shadow:0 0 0 3px rgba(185,231,105,.25)}
   .season .e{font-size:15px}
 
-  .tools{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .tool{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;
-    padding:16px;color:#dbead0;font-size:14px;cursor:pointer;text-align:left;font-family:inherit;transition:transform .15s ease, background .2s}
-  .tool:hover{background:rgba(255,255,255,.13);transform:translateY(-3px)}
-  .tool b{display:block;font-size:15px;margin-bottom:4px;color:#fff}
-  .tool .ico{font-size:24px;display:block;margin-bottom:6px}
+  /* ---------- 上传方式弹层 ---------- */
+  .upload-modal h3{margin:0 0 4px}
+  .upload-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .opt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;font-family:inherit;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .2s;color:#1d3327}
+  .opt:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.14);border-color:var(--acc)}
+  .opt .ico{font-size:30px;line-height:1;margin-bottom:6px}
+  .opt b{font-size:17px}
+  .opt small{font-size:12.5px;color:var(--muted)}
 
-  /* 拍照/结果通用卡片 */
+  /* ---------- 加载/结果通用 ---------- */
   .panel{background:var(--cream);border-radius:var(--radius);padding:clamp(20px,4vw,42px);
     box-shadow:0 28px 80px rgba(0,0,0,.42);animation:rise .35s ease both}
-  .scan-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+  .scan-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
   .scan-frame{position:relative;width:min(420px,86vw);border-radius:20px;overflow:hidden;background:#111;
     box-shadow:0 18px 50px rgba(0,0,0,.4);aspect-ratio:4/3}
   .scan-frame img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
   .scan-line{position:absolute;left:0;right:0;height:25%;top:0;
-    background:linear-gradient(180deg, transparent, rgba(190,240,120,.55), transparent);
-    animation:scan 1.6s ease-in-out infinite alternate}
+    background:linear-gradient(180deg, transparent, rgba(190,240,120,.55), transparent);animation:scan 1.6s ease-in-out infinite alternate}
   .corner{position:absolute;width:22px;height:22px;border:3px solid var(--acc);opacity:.9}
   .corner.tl{left:10px;top:10px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
   .corner.tr{right:10px;top:10px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
   .corner.bl{left:10px;bottom:10px;border-right:0;border-top:0;border-radius:0 0 0 8px}
   .corner.br{right:10px;bottom:10px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+  #loading-text{color:#4d6153;font-size:17px;margin:0;font-weight:600}
   .dots{display:flex;gap:6px;justify-content:center}
   .dots i{width:8px;height:8px;border-radius:50%;background:var(--acc);display:block;animation:blink 1.1s infinite}
   .dots i:nth-child(2){animation-delay:.18s}
   .dots i:nth-child(3){animation-delay:.36s}
-  #loading-text{color:#4d6153;font-size:17px;margin:0;font-weight:600}
+  #scan-spinner{width:120px;height:120px;display:block}
 
   .result-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .result-photo{width:72px;height:72px;border-radius:18px;object-fit:cover;border:3px solid #fff;
-    box-shadow:0 10px 24px rgba(0,0,0,.22)}
+  .result-photo{width:72px;height:72px;border-radius:18px;object-fit:cover;border:3px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.22)}
   .tier-badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800;letter-spacing:1px}
   .tier-badge.sure{background:#e7f8c8;color:#3c6a13}
   .tier-badge.guess{background:#fff2c8;color:#8a6413}
@@ -150,7 +141,7 @@
   .facts .f{font-size:14px;color:#4d6153;line-height:1.9}
   .src-block{margin:14px 0 2px}
   .src-block .lab{font-size:12.5px;color:#7b8a7d;display:block;margin-bottom:6px}
-  .src-block .row{display:flex;flex-wrap:wrap;gap:8px}
+  .src-block .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:0}
   .src{background:#f1f7e4;border:1px solid #d6e7ae;border-radius:14px;padding:8px 12px;font-size:13px;color:#3f5a1e;line-height:1.4}
   .src b{display:block;font-weight:700}
   .src small{color:#66796d;font-size:11.5px}
@@ -178,8 +169,7 @@
   .dex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px}
   .dex-card{border-radius:16px;padding:13px;min-height:96px;cursor:pointer;background:#f1ecdd;
     border:1px dashed #d9d1b9;color:#8c8776;display:flex;flex-direction:column;justify-content:space-between}
-  .dex-card.lit{background:linear-gradient(150deg,#fffdf3,#eef9da);border:1px solid #cfe4a2;color:#24402f;
-    box-shadow:0 8px 20px rgba(150,200,80,.18)}
+  .dex-card.lit{background:linear-gradient(150deg,#fffdf3,#eef9da);border:1px solid #cfe4a2;color:#24402f;box-shadow:0 8px 20px rgba(150,200,80,.18)}
   .dex-card .id{font-size:10.5px;letter-spacing:1px;opacity:.75}
   .dex-card .t{font-size:15px;font-weight:700;line-height:1.4}
   .dex-card .s{font-size:11.5px;opacity:.8}
@@ -202,23 +192,48 @@
   .page-face p{margin:0;font-size:15.5px;line-height:1.9;color:#4d6153}
   .page-face .pn{font-size:12px;color:#9aa58f;letter-spacing:2px}
 
+  /* 启动/加载全屏动画 */
+  #boot{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(1000px 700px at 50% 40%, #1b4a34 0%, #0c2318 70%);transition:opacity .55s ease}
+  #boot.hide{opacity:0;pointer-events:none}
+  #boot h2{color:#f3f7ea;font-weight:500;letter-spacing:6px;margin:20px 0 6px;font-size:clamp(18px,2.4vw,26px)}
+  #boot p{color:#9fb7a4;letter-spacing:4px;font-size:12px;margin:0}
+  #boot canvas{width:min(360px,70vw);height:min(360px,70vw)}
+  .fade-in{animation:rise .5s ease both}
+
   @media (max-width:700px){
-    .tools{grid-template-columns:1fr}
+    .upload-opts{grid-template-columns:1fr}
     .hero{padding:26px 18px}
     .cta-row .btn{flex:1 1 44%}
     .dex-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
   }
   @media (prefers-reduced-motion: reduce){
-    .lf,.mascot,.dots i,.scan-line{animation:none}
+    .lf,.fly,.spark,.mascot,.dots i,.scan-line,.ray{animation:none}
   }
 </style>
 </head>
 <body data-season="spring">
 <div class="scene" aria-hidden="true">
   <div class="hill"></div>
-  <span class="lf">🍃</span><span class="lf">🌿</span><span class="lf">🍃</span><span class="lf">🌱</span>
-  <span class="lf">🍃</span><span class="lf">🍂</span><span class="lf">🍃</span><span class="lf">🌿</span>
-  <span class="lf">🍃</span><span class="lf">🌱</span><span class="lf">🍃</span><span class="lf">🍂</span>
+  <div class="ray"></div>
+  <span class="lf"></span><span class="lf"></span><span class="lf"></span><span class="lf"></span>
+  <span class="lf"></span><span class="lf"></span><span class="lf"></span><span class="lf"></span>
+  <span class="lf"></span><span class="lf"></span><span class="lf"></span><span class="lf"></span>
+  <span class="lf"></span><span class="lf"></span><span class="lf"></span><span class="lf"></span>
+  <span class="lf"></span><span class="lf"></span><span class="lf"></span><span class="lf"></span>
+  <span class="lf"></span><span class="lf"></span><span class="lf"></span><span class="lf"></span>
+  <i class="spark" style="left:12%;top:22%"></i><i class="spark" style="left:78%;top:16%;animation-delay:1s"></i>
+  <i class="spark" style="left:30%;top:70%;animation-delay:.5s"></i><i class="spark" style="left:64%;top:62%;animation-delay:1.6s"></i>
+  <i class="spark" style="left:88%;top:44%;animation-delay:2s"></i><i class="spark" style="left:6%;top:56%;animation-delay:.2s"></i>
+  <span class="fly" style="top:26%;animation-duration:22s">🦋</span>
+  <span class="fly" style="top:58%;animation-duration:30s;animation-delay:-8s">🦋</span>
+</div>
+
+<!-- 启动动画 -->
+<div id="boot">
+  <canvas id="boot-canvas" width="560" height="560"></canvas>
+  <h2>森林正在醒来…</h2>
+  <p>LITTLE WORLD IS LOADING</p>
 </div>
 
 <header class="top">
@@ -230,7 +245,7 @@
 </header>
 
 <main>
-  <!-- ========== 主页面 ========== -->
+  <!-- 主页面 -->
   <section id="view-home" class="view">
     <div class="hero">
       <span class="badge-line">🌼 小精灵芽芽的寻宝地图 · 只做小猫</span>
@@ -241,7 +256,6 @@
         <button id="btn-start" class="btn big primary">开始探索 →</button>
         <button id="btn-manual" class="btn big ghost">📖 翻页手册</button>
       </div>
-
       <div class="seasons" role="group" aria-label="换一个季节">
         <button class="season active" data-season="spring"><span class="e">🌿</span>春 · 绿野晨光</button>
         <button class="season" data-season="summer"><span class="e">🌸</span>夏 · 樱廊晚风</button>
@@ -250,15 +264,9 @@
       </div>
       <p class="hint">本版只研究小猫：拍到别的动物也能被认出来，只是不会讲它的故事。</p>
     </div>
-
-    <div class="tools" id="upload-tools">
-      <button class="tool" id="btn-camera"><span class="ico">📷</span><b>拍一张</b>打开摄像头，拍到小猫</button>
-      <button class="tool" id="btn-album"><span class="ico">🖼️</span><b>从相册选</b>选一张已经拍好的照片</button>
-      <button class="tool" id="btn-sample"><span class="ico">🎲</span><b>随机示例照片</b>没有照片？先看看演示</button>
-    </div>
   </section>
 
-  <!-- ========== 识别中（加载动画） ========== -->
+  <!-- 识别中 -->
   <section id="view-loading" class="view" hidden>
     <div class="panel">
       <div class="scan-wrap">
@@ -268,13 +276,14 @@
           <span class="corner tl"></span><span class="corner tr"></span>
           <span class="corner bl"></span><span class="corner br"></span>
         </div>
+        <canvas id="scan-spinner" width="170" height="170"></canvas>
         <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         <p id="loading-text">AI 小侦探正在看照片…</p>
       </div>
     </div>
   </section>
 
-  <!-- ========== 结果 ========== -->
+  <!-- 结果 -->
   <section id="view-result" class="view" hidden>
     <div class="panel" id="result-card"></div>
   </section>
@@ -282,6 +291,20 @@
 
 <input id="album-input" type="file" accept="image/*" hidden>
 <input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
+
+<!-- 选择上传方式 -->
+<div id="upload-overlay" class="overlay" hidden>
+  <div class="modal upload-modal" style="width:min(760px,100%)">
+    <button class="close" id="upload-close">✕</button>
+    <h3>🌿 怎么把小猫给芽芽看？</h3>
+    <p class="sub" style="margin:0">三种方式，选一种就行。</p>
+    <div class="upload-opts">
+      <button class="opt" id="opt-camera"><span class="ico">📷</span><b>拍一张</b><small>打开摄像头，现场拍到小猫</small></button>
+      <button class="opt" id="opt-album"><span class="ico">🖼️</span><b>从相册选</b><small>选一张已经拍好的照片</small></button>
+      <button class="opt" id="opt-sample"><span class="ico">🎲</span><b>随机示例照片</b><small>没有照片？先看看演示</small></button>
+    </div>
+  </div>
+</div>
 
 <!-- 摄像头 -->
 <div id="camera-overlay" class="overlay" hidden>
@@ -354,27 +377,72 @@
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
     return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 
+  // ============ 彩色圆点螺旋动画（启动/加载共用）============
+  var spirals = [];
+  function startSpiral(canvas, opts){
+    if (!canvas || !canvas.getContext) return { stop: function(){} };
+    opts = opts || {};
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var size = canvas.width;
+    canvas.width = size * dpr; canvas.height = size * dpr;
+    ctx.scale(dpr, dpr);
+    var raf = null, t0 = performance.now(), alive = true;
+    function frame(now){
+      if (!alive) return;
+      var t = (now - t0) / 1000;
+      ctx.clearRect(0, 0, size, size);
+      var c = size / 2, n = opts.dots || 110, spin = (opts.spin == null ? .8 : opts.spin);
+      for (var i = 0; i < n; i++) {
+        var k = i / n;
+        var ang = k * Math.PI * 5.6 + t * spin;
+        var rad = size * 0.06 + k * (size * 0.40);
+        var wob = Math.sin(t * 1.6 + i * 0.35) * (size * 0.012);
+        var x = c + Math.cos(ang) * (rad + wob);
+        var y = c + Math.sin(ang) * (rad + wob);
+        var r = size * 0.012 + Math.sin(k * Math.PI) * size * 0.024;
+        var hue = (opts.hue0 == null ? 120 : opts.hue0) + k * 300;
+        ctx.beginPath(); ctx.arc(x, y, Math.max(1.2, r), 0, Math.PI * 2);
+        ctx.fillStyle = 'hsla(' + (hue % 360) + ',85%,66%,.95)'; ctx.fill();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+    var h = { stop: function(){ alive = false; if (raf) cancelAnimationFrame(raf); } };
+    spirals.push(h);
+    return h;
+  }
+  function stopAllSpirals(){ spirals.forEach(function(s){ s.stop(); }); spirals = []; }
+
   // ---------- 视图 ----------
   function show(id){
     ['view-home','view-loading','view-result'].forEach(function(v){
       var el = document.getElementById(v); if (el) el.hidden = (v !== id);
     });
+    if (id !== 'view-loading') stopAllSpirals();
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e){}
   }
 
-  // ---------- 季节 ----------
-  var SEASON_LEAVES = {
-    spring: ['🍃','🌿','🍃','🌱','🍃','🍂','🍃','🌿','🍃','🌱','🍃','🍂'],
-    summer: ['🌸','🍃','🍀','🌸','🌿','🍃','🌸','🍃','🌿','🍀','🌸','🍃'],
-    autumn: ['🍁','🍂','🍁','🍂','🍁','🍂','🍁','🍂','🍁','🍂','🍁','🍂'],
-    winter: ['❄️','🌨️','❄️','🌨️','❄️','🌨️','❄️','🌨️','❄️','🌨️','❄️','🌨️']
+  // ---------- 四季 ----------
+  var SEASON_CHARS = {
+    spring: ['🍃','🌿','🍃','🌱','🍃','🍂','🍃','🌿','🍃','🌱','🍃','🍂','🍃','🌿','🍃','🌱','🍃','🍂','🍃','🌿','🍃','🌱','🍃','🍂'],
+    summer: ['🌸','🍃','🍀','🌸','🌿','🍃','🌸','🍃','🌿','🍀','🌸','🍃','🌸','🍃','🍀','🌸','🌿','🍃','🌸','🍃','🌿','🍀','🌸','🍃'],
+    autumn: ['🍁','🍂','🍁','🍂','🍁','🍂','🍁','🍂','🍁','🍂','🍁','🍂','🍁','🍂','🍁','🍂','🍁','🍂','🍁','🍂','🍁','🍂','🍁','🍂'],
+    winter: ['❄️','🌨️','❄️','🌨️','❄️','🌨️','❄️','🌨️','❄️','🌨️','❄️','🌨️','❄️','🌨️','❄️','🌨️','❄️','🌨️','❄️','🌨️','❄️','🌨️','❄️','🌨️']
   };
   function setSeason(id){
-    if (!SEASON_LEAVES[id]) id = 'spring';
+    if (!SEASON_CHARS[id]) id = 'spring';
     document.body.setAttribute('data-season', id);
     $$('.season').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-season') === id); });
-    var leaves = $$('.scene .lf');
-    SEASON_LEAVES[id].forEach(function(ch, i){ if (leaves[i]) leaves[i].textContent = ch; });
+    var leaves = $$('.scene .lf'), chs = SEASON_CHARS[id];
+    leaves.forEach(function(el, i){
+      el.textContent = chs[i % chs.length];
+      el.style.left = (2 + (i * 4.1) % 96) + '%';
+      el.style.fontSize = (15 + (i % 5) * 4) + 'px';
+      el.style.opacity = (0.55 + (i % 4) * 0.12).toFixed(2);
+      el.style.animationDuration = (13 + (i % 7) * 2.5) + 's, ' + (2.4 + (i % 5) * 0.5) + 's';
+      el.style.animationDelay = (-(i * 1.7) % 30) + 's, ' + (-(i % 6)) + 's';
+    });
     try { localStorage.setItem(SEASON_KEY, id); } catch(e){}
   }
   $$('.season').forEach(function(b){ b.addEventListener('click', function(){ setSeason(b.getAttribute('data-season')); }); });
@@ -417,7 +485,7 @@
 
   function sourceBlock(sources){
     if (!sources || !sources.length) return '';
-    return '<div class="src-block"><span class="lab">这些话是从哪儿听来的（点开知识卡可看原文）：</span><div class="row" style="margin-top:0">' +
+    return '<div class="src-block"><span class="lab">这些话是从哪儿听来的（点开知识卡可看原文）：</span><div class="row">' +
       sources.map(function(s){
         var c = cardById(s.id) || {};
         var title = s.topic || c.topic || s.id;
@@ -432,24 +500,28 @@
     $('#scan-img').src = lastPhotoUrl;
     $('#loading-text').textContent = text || 'AI 小侦探正在看照片…';
     show('view-loading');
+    stopAllSpirals();
+    startSpiral($('#scan-spinner'), { dots: 70, spin: 1.4, hue0: 140 });
   }
 
   // ---------- 选照片 ----------
-  $('#btn-start').addEventListener('click', function(){
-    var t = $('#upload-tools');
-    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
-  $('#btn-album').addEventListener('click', function(){ $('#album-input').click(); });
+  function openUpload(){ $('#upload-overlay').hidden = false; }
+  $('#btn-start').addEventListener('click', openUpload);
+  $('#upload-close').addEventListener('click', function(){ $('#upload-overlay').hidden = true; });
+  $('#upload-overlay').addEventListener('click', function(e){ if (e.target === $('#upload-overlay')) $('#upload-overlay').hidden = true; });
+
+  $('#opt-album').addEventListener('click', function(){ $('#upload-overlay').hidden = true; $('#album-input').click(); });
   $('#album-input').addEventListener('change', function(e){
     var f = e.target.files && e.target.files[0]; e.target.value = '';
     if (f) recognizeFile(f);
   });
-  $('#btn-camera').addEventListener('click', openCamera);
+  $('#opt-camera').addEventListener('click', function(){ $('#upload-overlay').hidden = true; closeCamera(); openCamera(); });
   $('#camera-input').addEventListener('change', function(e){
     var f = e.target.files && e.target.files[0]; e.target.value = '';
     if (f) recognizeFile(f);
   });
-  $('#btn-sample').addEventListener('click', function(){
+  $('#opt-sample').addEventListener('click', function(){
+    $('#upload-overlay').hidden = true;
     loadingWithPhoto(new Blob([new Uint8Array([0])], { type: 'image/jpeg' }), '正在拿一张示例照片…');
     fetch(API + '/api/sample').then(function(r){
       if (!r.ok) throw new Error('示例照片没有准备好');
@@ -457,9 +529,7 @@
     }).then(function(b){
       var f = new File([b], 'sample.jpg', { type: 'image/jpeg' });
       recognizeFile(f);
-    }).catch(function(e){
-      showError(e.message || '示例照片没有准备好，换一张你自己的吧');
-    });
+    }).catch(function(e){ showError(e.message || '示例照片没有准备好，换一张你自己的吧'); });
   });
 
   // ---------- 摄像头 ----------
@@ -513,7 +583,7 @@
     var b = $('#btn-retry'); if (b) b.addEventListener('click', goHome);
   }
   function goHome(){
-    stopSpeak();
+    stopSpeak(); stopAllSpirals();
     if (lastPhotoUrl) { try { URL.revokeObjectURL(lastPhotoUrl); } catch(e){} lastPhotoUrl = ''; }
     $('#result-card').innerHTML = '';
     show('view-home');
@@ -586,9 +656,7 @@
   function pickQuestions(){
     var unlit = cards.filter(function(c){ return !lit[c.id]; });
     var pool = (unlit.length >= 3 ? unlit : cards).slice();
-    for (var i = pool.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1)); var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
-    }
+    for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
     curBatch = pool.slice(0, 3);
     if (!curBatch.length) curBatch = [{ id: '', topic: '猫为什么怕水' }, { id: '', topic: '猫能跳多高' }, { id: '', topic: '猫为什么必须吃肉' }];
     renderChips();
@@ -600,9 +668,7 @@
       if (q[q.length - 1] !== '？' && q[q.length - 1] !== '?') q += '？';
       return '<button class="qchip" data-q="' + esc(c.topic) + '">' + esc(q) + '</button>';
     }).join('');
-    $$('.qchip', el).forEach(function(b){
-      b.addEventListener('click', function(){ ask(b.getAttribute('data-q')); });
-    });
+    $$('.qchip', el).forEach(function(b){ b.addEventListener('click', function(){ ask(b.getAttribute('data-q')); }); });
   }
   function renderAskArea(){
     var area = $('#ask-area'); if (!area) return;
@@ -615,18 +681,13 @@
       '<div id="answer-box"></div></div>';
     pickQuestions();
     $('#btn-next-batch').addEventListener('click', pickQuestions);
-    $('#btn-ask').addEventListener('click', function(){
-      var v = ($('#ask-input').value || '').trim(); if (v) ask(v);
-    });
-    $('#ask-input').addEventListener('keydown', function(e){
-      if (e.key === 'Enter') { var v = ($('#ask-input').value || '').trim(); if (v) ask(v); }
-    });
+    $('#btn-ask').addEventListener('click', function(){ var v = ($('#ask-input').value || '').trim(); if (v) ask(v); });
+    $('#ask-input').addEventListener('keydown', function(e){ if (e.key === 'Enter') { var v = ($('#ask-input').value || '').trim(); if (v) ask(v); } });
   }
   function ask(q){
     if (askBusy) return;
     askBusy = true;
-    var box = $('#answer-box');
-    if (!box) { renderAskArea(); box = $('#answer-box'); }
+    var box = $('#answer-box'); if (!box) { renderAskArea(); box = $('#answer-box'); }
     box.innerHTML = '<div class="answer"><p>芽芽正在翻小卡片… 🔍</p></div>';
     fetch(API + '/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q }) })
       .then(function(r){ if (!r.ok) throw new Error('服务没有回应'); return r.json(); })
@@ -705,10 +766,7 @@
     if (manualIdx === MANUAL.length - 1) { $('#manual-overlay').hidden = true; return; }
     var page = $('#page-face');
     page.classList.add('flip');
-    setTimeout(function(){
-      manualIdx++; paintManual();
-      page.classList.remove('flip');
-    }, 280);
+    setTimeout(function(){ manualIdx++; paintManual(); page.classList.remove('flip'); }, 280);
   });
 
   // ---------- 声音 ----------
@@ -722,6 +780,19 @@
   var savedSeason = 'spring';
   try { savedSeason = localStorage.getItem(SEASON_KEY) || 'spring'; } catch(e){}
   setSeason(savedSeason);
+
+  // 启动动画：彩色螺旋 + 森林正在醒来…
+  var bootDone = false;
+  function endBoot(){
+    if (bootDone) return; bootDone = true;
+    var b = $('#boot');
+    if (!b) return;
+    b.classList.add('hide');
+    setTimeout(function(){ if (b && b.parentNode) b.parentNode.removeChild(b); stopAllSpirals(); }, 650);
+  }
+  startSpiral($('#boot-canvas'), { dots: 120, spin: 1.0, hue0: 120 });
+  setTimeout(endBoot, 1500);
+
   loadCards();
   updateCount();
   if (location.hash === '#dex') { loadCards().then(function(){ renderDex(); $('#dex-overlay').hidden = false; }); }
