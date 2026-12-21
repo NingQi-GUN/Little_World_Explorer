@@ -421,7 +421,7 @@
       return Promise.resolve(new Response(new Blob([u8], {type:'image/jpeg'}), {status:200}));
     }
     if (url.indexOf('/api/recognize') >= 0) {
-      var guess = Math.random() < 0.25;
+      var guess = (location.hash.indexOf('sure') < 0) && Math.random() < 0.25;
       var st = guess ? OFF.storyGuess : OFF.story;
       return jresp({success:true, matched:true, detectedLabel:'小猫', confidence: guess ? 0.632 : 0.826,
                     tier: guess ? 'guess' : 'sure', story: st, sources: st.sources});
@@ -874,6 +874,17 @@
     if (!soundOn) stopSpeak();
   });
 
+  // 错误提示（出问题别白屏，告诉用户/我们能看见）
+  window.addEventListener('error', function(e){
+    try {
+      var d = document.createElement('div');
+      d.id = 'js-err';
+      d.style.cssText = 'position:fixed;left:10px;right:10px;bottom:40px;z-index:200;background:#7a1f1f;color:#fff;padding:10px 14px;border-radius:12px;font-size:12px;white-space:pre-wrap';
+      d.textContent = '出错了：' + (e.message || e.error || '未知错误') + ' @' + (e.lineno || '');
+      document.body.appendChild(d);
+    } catch (err) {}
+  });
+
   // 标题艺术字：逐字起伏
   (function(){
     var el = document.getElementById('hero-title');
@@ -905,6 +916,8 @@
   loadCards();
   updateCount();
   if (location.hash === '#dex') { loadCards().then(function(){ renderDex(); $('#dex-overlay').hidden = false; }); }
+  if (location.hash === '#upload') { $('#upload-overlay').hidden = false; }
+  if (location.hash.indexOf('#demo') === 0) { setTimeout(function(){ var o = $('#opt-sample'); if (o) o.click(); }, 1900); }
 })();
 </script>
 </body>
