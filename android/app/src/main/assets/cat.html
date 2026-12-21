@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小小探索家 · 寻找小猫</title>
+<style>
+  :root{
+    --green-deep:#0e261c; --green:#17402f; --green-soft:#26614a;
+    --cream:#fdf8ec; --ink:#1d3327; --muted:#66796d;
+    --accent:#b9e769; --accent-2:#e2f6a8; --line:#e6dfcb;
+    --radius:26px;
+  }
+  *{box-sizing:border-box}
+  html,body{min-height:100%}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #1f4a37 0%, transparent 60%),
+      radial-gradient(900px 500px at 85% 110%, #0c3a2e 0%, transparent 60%),
+      linear-gradient(180deg,#0f2c21 0%, #123425 40%, #0d2419 100%);
+    background-attachment:fixed;
+    min-height:100vh; overflow-x:hidden;
+  }
+  .sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .sky span{position:absolute;top:-10%;font-size:22px;opacity:.55;animation:fall linear infinite}
+  .sky span:nth-child(1){left:8%;animation-duration:16s}
+  .sky span:nth-child(2){left:24%;animation-duration:22s;animation-delay:-6s;font-size:16px}
+  .sky span:nth-child(3){left:48%;animation-duration:18s;animation-delay:-3s;font-size:26px}
+  .sky span:nth-child(4){left:66%;animation-duration:24s;animation-delay:-9s;font-size:18px}
+  .sky span:nth-child(5){left:84%;animation-duration:20s;animation-delay:-5s;font-size:20px}
+  .sky span:nth-child(6){left:93%;animation-duration:26s;animation-delay:-12s;font-size:15px}
+  @keyframes fall{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(110vh) rotate(360deg)}}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  @keyframes pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
+
+  header.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;
+    gap:10px;padding:18px clamp(14px,4vw,48px);flex-wrap:wrap}
+  .brand{color:#dff1c9;font-weight:700;font-size:clamp(16px,2.4vw,20px);letter-spacing:.5px}
+  .brand small{display:block;font-weight:400;color:#9fbfa8;font-size:12px;letter-spacing:1px}
+  .top-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{background:rgba(255,255,255,.10);color:#e9f5da;border:1px solid rgba(255,255,255,.18);
+    border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer;backdrop-filter:blur(6px)}
+  .chip:hover{background:rgba(255,255,255,.18)}
+  .chip b{color:var(--accent)}
+
+  main{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding:8px clamp(14px,4vw,48px) 60px}
+  .view{animation:rise .35s ease both}
+  .hero-card{background:linear-gradient(165deg,#fffdf6 0%, #f7f2e1 100%);border-radius:var(--radius);
+    padding:clamp(26px,5vw,56px);box-shadow:0 30px 80px rgba(0,0,0,.35), inset 0 1px 0 #fff;
+    text-align:center;position:relative;overflow:hidden}
+  .hero-card::after{content:"";position:absolute;inset:auto -20% -40% -20%;height:60%;
+    background:radial-gradient(closest-side, rgba(185,231,105,.35), transparent);pointer-events:none}
+  .mascot{font-size:clamp(64px,12vw,110px);line-height:1;animation:pulse 2.6s ease-in-out infinite;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+  .eyebrow{color:#7a8b6b;letter-spacing:3px;font-size:13px;margin:14px 0 6px}
+  h1{margin:0;font-size:clamp(34px,7vw,64px);letter-spacing:2px;color:#173a29}
+  .clue{color:#4d6153;font-size:clamp(15px,2.2vw,19px);margin:16px auto 26px;max-width:560px;line-height:1.8}
+  .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{appearance:none;border:0;border-radius:999px;padding:14px 24px;font-size:16px;cursor:pointer;
+    background:#fff;color:#1d3327;border:1px solid var(--line);transition:transform .15s ease, box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.14)}
+  .btn.primary{background:linear-gradient(135deg,#b9e769,#e2f6a8);font-weight:700;box-shadow:0 12px 26px rgba(140,200,60,.35)}
+  .btn.ghost{background:transparent}
+  .btn.small{padding:10px 16px;font-size:14px}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  .hint{color:#82907f;font-size:13px;margin-top:22px}
+
+  .how-card{margin-top:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+    border-radius:22px;padding:20px 26px;color:#dcebd0}
+  .how-card h3{margin:0 0 10px;font-size:16px;letter-spacing:1px}
+  .how-card ol{margin:0;padding-left:20px;line-height:2;font-size:14px;color:#c6d9ba}
+
+  .card{background:var(--cream);border-radius:var(--radius);padding:clamp(20px,4vw,44px);
+    box-shadow:0 26px 70px rgba(0,0,0,.35);animation:rise .35s ease both}
+  .badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;
+    font-size:13px;font-weight:700;letter-spacing:1px}
+  .badge.sure{background:#e7f8c8;color:#3c6a13}
+  .badge.guess{background:#fff2c8;color:#8a6413}
+  .badge.unsure{background:#f3e6d6;color:#8a5a1c}
+  .badge.no{background:#f1efe6;color:#6b6b5a}
+  .result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  h2{margin:14px 0 6px;font-size:clamp(24px,4vw,38px);letter-spacing:1px}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:15px;line-height:1.8}
+  .story-title{font-size:clamp(20px,3vw,28px);margin:6px 0 14px;letter-spacing:1px;color:#1d3d2c}
+  .story-para{font-size:clamp(16px,2.2vw,19px);line-height:2.05;margin:0 0 12px;color:#26382c}
+  .sources{margin:16px 0 4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .sources .lab{font-size:13px;color:#7b8a7d}
+  .src-chip{background:#eef6dc;border:1px solid #d6e7ae;border-radius:999px;padding:6px 12px;font-size:13px;color:#3f5a1e}
+  .facts{margin-top:14px;border-top:1px dashed #e3dcc7;padding-top:14px}
+  .facts .f{font-size:14px;color:#4d6153;line-height:1.9}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+  .ask-card{margin-top:22px;border-top:1px solid #eee6d2;padding-top:20px}
+  .ask-card h3{margin:0 0 12px;font-size:18px;letter-spacing:1px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap}
+  .q-chip{background:#fff;border:1px solid #e2d9c4;border-radius:16px;padding:10px 14px;font-size:14px;cursor:pointer;color:#2c4635}
+  .q-chip:hover{border-color:#b9e769;background:#fbfff0}
+  .ask-row input{flex:1;min-width:200px;border-radius:14px;border:1px solid #e2d9c4;padding:12px 14px;font-size:15px;font-family:inherit;outline:none}
+  .ask-row input:focus{border-color:#b9e769;box-shadow:0 0 0 3px rgba(185,231,105,.25)}
+  .answer{margin-top:18px;background:#f6fbf0;border:1px solid #e0eec8;border-radius:18px;padding:18px}
+  .answer h4{margin:0 0 8px;font-size:17px}
+  .answer p{margin:0 0 8px;line-height:1.95;font-size:16px;color:#2b3d30}
+  .loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);
+    padding:60px 20px;color:#e6f3d8;min-height:260px}
+  .loading .p{font-size:56px;animation:pulse 1.2s ease-in-out infinite}
+  .error-box{background:#fff6f1;border:1px solid #f3d3c2;color:#7a3a1c;border-radius:18px;padding:18px}
+
+  .overlay{position:fixed;inset:0;background:rgba(6,16,12,.72);backdrop-filter:blur(4px);
+    z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;animation:rise .25s ease both}
+  .overlay[hidden]{display:none}
+  .modal{background:var(--cream);border-radius:24px;padding:22px;width:min(920px,100%);max-height:86vh;overflow:auto;
+    box-shadow:0 30px 90px rgba(0,0,0,.5)}
+  .modal h3{margin:0 0 6px;font-size:20px;letter-spacing:1px}
+  .modal .close{float:right;border:0;background:#efe9d8;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:16px}
+  .dex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+  .dex-card{position:relative;border-radius:16px;padding:14px;min-height:104px;cursor:pointer;
+    background:#f1ecdd;border:1px dashed #d9d1b9;color:#9a9481;display:flex;flex-direction:column;justify-content:space-between}
+  .dex-card.lit{background:linear-gradient(150deg,#fffdf3,#f0f9dc);border:1px solid #cfe4a2;color:#24402f;
+    box-shadow:0 8px 20px rgba(150,200,80,.18)}
+  .dex-card .id{font-size:11px;letter-spacing:1px;opacity:.7}
+  .dex-card .t{font-size:14px;font-weight:600;line-height:1.4}
+  .dex-card .s{font-size:12px}
+  .dex-progress{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px;margin-top:6px}
+  .bars{height:8px;background:#eee5d0;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+  .bars i{display:block;height:100%;background:linear-gradient(90deg,#b9e769,#86c93f);border-radius:99px;transition:width .4s ease}
+  .card-detail p{line-height:1.9;font-size:15px;margin:8px 0}
+  .card-detail .src{color:#66796d;font-size:13px}
+  video{width:100%;border-radius:16px;background:#000;max-height:52vh}
+  .cam-actions{display:flex;gap:10px;justify-content:center;margin-top:14px}
+  @media (max-width:620px){
+    .hero-card{padding:28px 18px}
+    .actions .btn{flex:1 1 44%}
+    .ask-row input{min-width:100%}
+    .dex-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .sky span,.mascot,.loading .p{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span>🍃</span><span>🌿</span><span>🍃</span><span>🍂</span><span>🌱</span><span>🍃</span></div>
+
+<header class="top">
+  <div class="brand">🌱 小小探索家 · 星瞳AI<small>LITTLE WORLD EXPLORER</small></div>
+  <div class="top-actions">
+    <button id="btn-dex" class="chip">📖 我的知识卡 <b id="dex-count">0/30</b></button>
+    <button id="btn-sound" class="chip">🔊 声音开</button>
+  </div>
+</header>
+
+<main>
+  <!-- 首页 -->
+  <section id="view-home" class="view">
+    <div class="hero-card">
+      <div class="mascot" aria-hidden="true">🐱</div>
+      <p class="eyebrow">小精灵的寻宝任务</p>
+      <h1>寻找小猫</h1>
+      <p class="clue">找一找谁走路轻轻的，长着胡须，还会喵喵叫。<br>拍下它，听一个带出处的小故事，再问它「为什么」。</p>
+      <div class="actions">
+        <button id="btn-camera" class="btn primary">📷 拍一张</button>
+        <button id="btn-album" class="btn">🖼 从相册选</button>
+        <button id="btn-sample" class="btn ghost">🎲 随机示例照片</button>
+      </div>
+      <p class="hint">本版只研究小猫：拍到别的动物也能被认出来，只是不会讲它的故事。</p>
+    </div>
+
+    <div class="how-card">
+      <h3>怎么玩</h3>
+      <ol>
+        <li>拍一张猫的照片</li>
+        <li>听芽芽讲一个带出处的小故事（可以听好几遍）</li>
+        <li>问「为什么」，把 30 张「猫的小知识卡」一张张点亮</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 加载 -->
+  <section id="view-loading" class="view" hidden>
+    <div class="loading">
+      <div class="p" aria-hidden="true">🐱</div>
+      <p id="loading-text">AI 小侦探正在看照片…</p>
+    </div>
+  </section>
+
+  <!-- 结果 -->
+  <section id="view-result" class="view" hidden>
+    <div class="card" id="result-card"></div>
+  </section>
+</main>
+
+<!-- 录音/拍照用的隐藏输入 -->
+<input id="album-input" type="file" accept="image/*" hidden>
+<input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
+
+<!-- 摄像头弹层 -->
+<div id="camera-overlay" class="overlay" hidden>
+  <div class="modal">
+    <button class="close" id="cam-close">✕</button>
+    <h3>📷 把小猫放进画面里</h3>
+    <video id="cam-video" autoplay playsinline muted></video>
+    <div class="cam-actions">
+      <button id="cam-shoot" class="btn primary">📸 拍下来</button>
+    </div>
+  </div>
+</div>
+
+<!-- 知识卡图鉴 -->
+<div id="dex-overlay" class="overlay" hidden>
+  <div class="modal">
+    <button class="close" id="dex-close">✕</button>
+    <h3>📖 我的知识卡</h3>
+    <p class="sub" style="margin-bottom:0">每听到一个知识点，就会点亮一张猫的小卡片。</p>
+    <div class="bars"><i id="dex-bar" style="width:0%"></i></div>
+    <div class="dex-progress"><span id="dex-text">已点亮 0 / 30</span>
+      <button id="btn-reset" class="btn small ghost">清空记录</button></div>
+    <div id="dex-grid" class="dex-grid"></div>
+  </div>
+</div>
+
+<!-- 单张知识卡详情 -->
+<div id="card-overlay" class="overlay" hidden>
+  <div class="modal card-detail" id="card-detail"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var API = (window.__SERVER_BASE__ || '').replace(/\/+$/, '');
+  var CAT = '小猫';
+  var STORE_KEY = 'xt_cat_cards_v1';      // 新的键：不读旧图鉴记录
+  var cards = [];                          // /api/cards 的结果
+  var lit = loadLit();                     // {C00: {date:'...', count:1}}
+  var soundOn = true;
+  var lastStoryText = '';
+  var lastAskText = '';
+  var curBatch = [];
+  var askBusy = false;
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function loadLit(){
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch(e){ return {}; }
+  }
+  function saveLit(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(lit)); } catch(e){}
+  }
+  function today(){
+    var d = new Date(), p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  // ---------- 视图切换 ----------
+  function show(viewId){
+    ['view-home','view-loading','view-result'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.hidden = (id !== viewId);
+    });
+  }
+  function loading(text){
+    $('#loading-text').textContent = text || 'AI 小侦探正在看照片…';
+    show('view-loading');
+  }
+
+  // ---------- 语音 ----------
+  function speak(text){
+    if (!soundOn || !text) return;
+    try {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'zh-CN'; u.rate = 1; u.pitch = 1;
+        window.speechSynthesis.speak(u);
+      }
+    } catch(e){}
+  }
+  function stopSpeak(){ try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch(e){} }
+
+  // ---------- 卡片 ----------
+  function loadCards(){
+    if (cards.length) return Promise.resolve(cards);
+    return fetch(API + '/api/cards').then(function(r){ return r.json(); }).then(function(j){
+      cards = (j && j.cards) || [];
+      renderDex(); updateCount();
+      return cards;
+    }).catch(function(){ return []; });
+  }
+  function cardById(id){ for (var i=0;i<cards.length;i++) if (cards[i].id === id) return cards[i]; return null; }
+  function lightSources(sources){
+    if (!sources || !sources.length) return 0;
+    var n = 0;
+    sources.forEach(function(s){
+      var id = (s && (s.id || s)) + '';
+      if (!id) return;
+      if (!lit[id]) { lit[id] = { date: today(), count: 0 }; n++; }
+      lit[id].count = (lit[id].count || 0) + 1;
+    });
+    saveLit(); updateCount(); renderDex();
+    return n;
+  }
+  function updateCount(){
+    $('#dex-count').textContent = Object.keys(lit).length + '/' + (cards.length || 30);
+  }
+
+  // ---------- 首页按钮 ----------
+  $('#btn-album').addEventListener('click', function(){ $('#album-input').click(); });
+  $('#album-input').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (f) recognizeFile(f);
+  });
+  $('#btn-camera').addEventListener('click', openCamera);
+
+  $('#btn-sample').addEventListener('click', function(){
+    loading('正在拿一张示例照片…');
+    fetch(API + '/api/sample').then(function(r){
+      if (!r.ok) throw new Error('示例照片没有准备好');
+      return r.blob();
+    }).then(function(b){
+      var f = new File([b], 'sample.jpg', { type: 'image/jpeg' });
+      recognizeFile(f);
+    }).catch(function(e){
+      showError(e.message || '示例照片没有准备好，换一张你自己的吧');
+    });
+  });
+
+  // ---------- 摄像头 ----------
+  var camStream = null;
+  function openCamera(){
+    var v = $('#cam-video');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      // 不支持实时摄像头（比如非 HTTPS 的手机浏览器）→ 退回系统相机
+      $('#camera-input').click();
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false })
+      .then(function(stream){
+        camStream = stream;
+        v.srcObject = stream;
+        $('#camera-overlay').hidden = false;
+        return v.play().catch(function(){});
+      })
+      .catch(function(){
+        $('#camera-input').click();   // 摄像头被拒绝 → 退回系统相机/相册
+      });
+  }
+  function closeCamera(){
+    if (camStream) { camStream.getTracks().forEach(function(t){ t.stop(); }); camStream = null; }
+    $('#camera-overlay').hidden = true;
+  }
+  $('#cam-close').addEventListener('click', closeCamera);
+  $('#camera-input').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (f) recognizeFile(f);
+  });
+  $('#cam-shoot').addEventListener('click', function(){
+    var v = $('#cam-video');
+    if (!v.videoWidth) { return; }
+    var c = document.createElement('canvas');
+    c.width = v.videoWidth; c.height = v.videoHeight;
+    c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+    c.toBlob(function(blob){
+      if (!blob) return;
+      closeCamera();
+      recognizeFile(new File([blob], 'camera.jpg', { type: 'image/jpeg' }));
+    }, 'image/jpeg', 0.92);
+  });
+
+  // ---------- 识别 ----------
+  function recognizeFile(file){
+    loading('AI 小侦探正在看照片…');
+    stopSpeak();
+    var fd = new FormData();
+    fd.append('image', file, file.name || 'photo.jpg');
+    fd.append('targetName', CAT);
+    fd.append('categoryName', '动物朋友');
+    fetch(API + '/api/recognize', { method: 'POST', body: fd })
+      .then(function(r){
+        if (!r.ok) {
+          return r.json().catch(function(){ return {}; }).then(function(j){
+            throw new Error((j && (j.message || j.error)) || '识别服务暂时没有回应，再试一次吧');
+          });
+        }
+        return r.json();
+      })
+      .then(renderResult)
+      .catch(function(e){
+        showError(e.message || '识别服务暂时没有回应，再试一次吧');
+      });
+  }
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function sourcesHtml(sources){
+    if (!sources || !sources.length) return '';
+    return '<div class="sources"><span class="lab">出处：</span>' + sources.map(function(s){
+      var name = s.topic || (cardById(s.id) || {}).topic || s.id;
+      return '<span class="src-chip">' + esc(s.id) + ' ' + esc(name) + '</span>';
+    }).join('') + '</div>';
+  }
+
+  function showError(msg){
+    var box = $('#result-card');
+    box.innerHTML = '<div class="error-box">😴 ' + esc(msg || '刚才没有看清楚') + '</div>' +
+      '<div class="row"><button class="btn primary" id="btn-retry">📷 再拍一张</button></div>';
+    show('view-result');
+    var b = $('#btn-retry'); if (b) b.addEventListener('click', goHome);
+  }
+
+  function goHome(){
+    stopSpeak();
+    $('#result-card').innerHTML = '';
+    show('view-home');
+  }
+
+  // ---------- 渲染结果 ----------
+  function renderResult(d){
+    var box = $('#result-card');
+    var story = d.story;
+    var label = d.detectedLabel || '神秘的东西';
+    var conf = Math.round((d.confidence || 0) * 100);
+    var tier = d.tier || '';
+
+    // 1) 没找到猫 / 低置信度：不生成故事
+    if (!story) {
+      if (label === '小猫' || tier === 'unsure') {
+        box.innerHTML =
+          '<span class="badge unsure">🌫 看不清</span>' +
+          '<h2>我有点看不清</h2>' +
+          '<p class="sub">能再拍一张吗？把小猫拍得近一点、亮一点，我会看得更清楚。</p>' +
+          '<div class="row"><button class="btn primary" id="btn-retry">📷 再拍一张</button>' +
+          '<button class="btn ghost" id="btn-home">🏠 回首页</button></div>';
+      } else {
+        box.innerHTML =
+          '<span class="badge no">👀 我看见了' + esc(label) + '</span>' +
+          '<h2>这是' + esc(label) + '呀</h2>' +
+          '<p class="sub">本版我只研究<strong>小猫</strong>，' + esc(label) + '的故事我还没学会。<br>我们再去找一只小猫吧。</p>' +
+          '<div class="row"><button class="btn primary" id="btn-retry">📷 再拍一张</button>' +
+          '<button class="btn ghost" id="btn-home">🏠 回首页</button></div>';
+      }
+      show('view-result');
+      $('#btn-retry').addEventListener('click', goHome);
+      var h = $('#btn-home'); if (h) h.addEventListener('click', goHome);
+      return;
+    }
+
+    // 2) 有故事：确定 or 我猜
+    var isGuess = (tier === 'guess');
+    var badge = isGuess
+      ? '<span class="badge guess">🤔 我猜的</span>'
+      : '<span class="badge sure">✅ 我找到了</span>';
+    var head = isGuess ? '我猜这是一只小猫' : '恭喜你找到小猫啦！';
+    var sub = isGuess
+      ? '把握 ' + conf + '% —— 我还没那么确定，所以这次先不记入知识卡。'
+      : '这就是小猫！' + conf + '% 的把握。';
+
+    var paras = (story.paragraphs || []).join('');
+    if (!isGuess) { var newly = lightSources(story.sources || []); }
+
+    box.innerHTML =
+      '<div class="result-head"><div>' + badge + '</div>' +
+        '<div><button class="btn small ghost" id="btn-replay">🔊 再听一遍</button></div></div>' +
+      '<h2>' + esc(head) + '</h2>' +
+      '<p class="sub">' + esc(sub) + '</p>' +
+      '<div class="story-title">' + esc(story.title || '小猫的小故事') + '</div>' +
+      (story.paragraphs || []).map(function(p){ return '<p class="story-para">' + esc(p) + '</p>'; }).join('') +
+      sourcesHtml(story.sources) +
+      ((story.funFacts && story.funFacts.length)
+        ? '<div class="facts">' + story.funFacts.map(function(f){ return '<div class="f">✦ ' + esc(f) + '</div>'; }).join('') + '</div>'
+        : '') +
+      '<div class="row">' +
+        '<button class="btn primary" id="btn-run">🤔 我再问问</button>' +
+        '<button class="btn" id="btn-again">📷 再拍一张</button>' +
+      '</div>' +
+      '<div id="ask-area"></div>';
+
+    lastStoryText = [story.title || ''].concat(story.paragraphs || []).join('。');
+    show('view-result');
+    speak(lastStoryText);
+    $('#btn-replay').addEventListener('click', function(){ speak(lastStoryText); });
+    $('#btn-run').addEventListener('click', function(){
+      $('#btn-run').disabled = true; $('#btn-run').textContent = '🤔 问吧';
+      renderAskArea();
+    });
+    $('#btn-again').addEventListener('click', goHome);
+  }
+
+  // ---------- 追问 ----------
+  function pickQuestions(){
+    var unlit = cards.filter(function(c){ return !lit[c.id]; });
+    var pool = unlit.length >= 3 ? unlit.slice() : cards.slice();
+    // 打乱
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+    }
+    curBatch = pool.slice(0, 3);
+    if (!curBatch.length) curBatch = [{ id: '', topic: '猫为什么怕水？' }, { id: '', topic: '猫能跳多高？' }, { id: '', topic: '猫为什么爱吃肉？' }];
+    renderChips();
+  }
+  function renderChips(){
+    var el = $('#ask-chips');
+    if (!el) return;
+    el.innerHTML = curBatch.map(function(c){
+      return '<button class="q-chip" data-q="' + esc(c.topic) + '">' + esc(c.topic) + '</button>';
+    }).join('');
+    $$('.q-chip', el).forEach(function(b){
+      b.addEventListener('click', function(){ ask(b.getAttribute('data-q')); });
+    });
+  }
+  function renderAskArea(){
+    var area = $('#ask-area');
+    if (!area) return;
+    area.innerHTML =
+      '<div class="ask-card">' +
+        '<h3>你还想知道什么？</h3>' +
+        '<div id="ask-chips" class="chips"></div>' +
+        '<div class="row ask-row">' +
+          '<input id="ask-input" placeholder="比如：猫为什么怕水？" />' +
+          '<button id="btn-next-batch" class="btn small">🔄 换一批</button>' +
+          '<button id="btn-ask" class="btn small primary">问一问</button>' +
+        '</div>' +
+        '<div id="answer-box"></div>' +
+      '</div>';
+    pickQuestions();
+    $('#btn-next-batch').addEventListener('click', pickQuestions);
+    $('#btn-ask').addEventListener('click', function(){
+      var v = ($('#ask-input').value || '').trim();
+      if (v) ask(v);
+    });
+    $('#ask-input').addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { var v = ($('#ask-input').value || '').trim(); if (v) ask(v); }
+    });
+  }
+  function ask(q){
+    if (askBusy) return;
+    askBusy = true;
+    var box = $('#answer-box');
+    if (!box) { renderAskArea(); box = $('#answer-box'); }
+    box.innerHTML = '<div class="answer"><p>芽芽正在翻小卡片…🔍</p></div>';
+    fetch(API + '/api/ask', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q })
+    }).then(function(r){
+      if (!r.ok) throw new Error('服务没有回应');
+      return r.json();
+    }).then(function(a){
+      if (a.unknown) {
+        box.innerHTML = '<div class="answer"><h4>🤔 这个我还不知道</h4>' +
+          '<p>等我查了资料，再讲给你听，好不好？</p></div>';
+        speak('这个我还不知道。等我查了资料，再讲给你听，好不好？');
+        return;
+      }
+      if (!a.unknown) { lightSources(a.sources || []); }
+      lastAskText = (a.title || '') + '。' + (a.paragraphs || []).join('');
+      box.innerHTML = '<div class="answer"><h4>' + esc(a.title || '芽芽说') + '</h4>' +
+        (a.paragraphs || []).map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('') +
+        sourcesHtml(a.sources || []) +
+        '<div class="row"><button class="btn small" id="btn-replay-ans">🔊 再听一遍</button></div></div>';
+      speak(lastAskText);
+      var rb = $('#btn-replay-ans');
+      if (rb) rb.addEventListener('click', function(){ speak(lastAskText); });
+    }).catch(function(e){
+      box.innerHTML = '<div class="answer"><p>芽芽走神了：' + esc(e.message || '网络开小差了') + '</p></div>';
+    }).finally(function(){ askBusy = false; });
+  }
+
+  // ---------- 知识卡图鉴 ----------
+  function renderDex(){
+    var grid = $('#dex-grid'); if (!grid) return;
+    if (!cards.length) { grid.innerHTML = '<p class="sub">知识卡还没加载好…</p>'; return; }
+    grid.innerHTML = cards.map(function(c){
+      var on = !!lit[c.id];
+      return '<div class="dex-card ' + (on ? 'lit' : '') + '" data-id="' + esc(c.id) + '">' +
+        '<div class="id">' + esc(c.id) + '</div>' +
+        '<div class="t">' + (on ? esc(c.topic) : '？') + '</div>' +
+        '<div class="s">' + (on ? '已点亮' : '还没点亮') + '</div>' +
+      '</div>';
+    }).join('');
+    $$('.dex-card', grid).forEach(function(el){
+      el.addEventListener('click', function(){
+        var c = cardById(el.getAttribute('data-id'));
+        if (!c) return;
+        if (!lit[c.id]) return;
+        $('#card-detail').innerHTML = '<button class="close" id="card-close">✕</button>' +
+          '<h3>' + esc(c.topic) + '</h3>' +
+          '<p>' + esc(c.kid || '') + '</p>' +
+          '<p style="color:#5c6f62">' + esc(c.fact || '') + '</p>' +
+          '<p class="src">出处：' + esc(c.source || '') + '（' + esc(c.confidence || '') + '）</p>';
+        $('#card-overlay').hidden = false;
+        $('#card-close').addEventListener('click', function(){ $('#card-overlay').hidden = true; });
+      });
+    });
+    var n = Object.keys(lit).length, total = cards.length || 30;
+    $('#dex-text').textContent = '已点亮 ' + n + ' / ' + total;
+    $('#dex-count').textContent = n + '/' + total;
+    var bar = $('#dex-bar'); if (bar) bar.style.width = (n / total * 100) + '%';
+  }
+
+  $('#btn-dex').addEventListener('click', function(){
+    loadCards().then(function(){ renderDex(); });
+    $('#dex-overlay').hidden = false;
+  });
+  $('#dex-close').addEventListener('click', function(){ $('#dex-overlay').hidden = true; });
+  $('#btn-reset').addEventListener('click', function(){
+    if (confirm('清空所有已点亮的知识卡？')) {
+      lit = {}; saveLit(); renderDex(); updateCount();
+    }
+  });
+  $('#card-overlay').addEventListener('click', function(e){
+    if (e.target === $('#card-overlay')) $('#card-overlay').hidden = true;
+  });
+  $('#dex-overlay').addEventListener('click', function(e){
+    if (e.target === $('#dex-overlay')) $('#dex-overlay').hidden = true;
+  });
+  $('#camera-overlay').addEventListener('click', function(e){
+    if (e.target === $('#camera-overlay')) closeCamera();
+  });
+
+  // ---------- 声音开关 ----------
+  $('#btn-sound').addEventListener('click', function(){
+    soundOn = !soundOn;
+    $('#btn-sound').textContent = soundOn ? '🔊 声音开' : '🔇 声音关';
+    if (!soundOn) stopSpeak();
+  });
+
+  // ---------- 启动 ----------
+  loadCards();
+  updateCount();
+  if (location.hash === '#dex') {
+    loadCards().then(function(){ renderDex(); $('#dex-overlay').hidden = false; });
+  }
+  if (location.hash === '#result') { /* placeholder */ }
+})();
+</script>
+</body>
+</html>

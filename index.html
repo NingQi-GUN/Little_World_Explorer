@@ -7580,5 +7580,26 @@ html.tx-on .tx-card { -webkit-tap-highlight-color: transparent; }
 })();
 
   </script>
+
+<script id="cat-entry-script">
+(function(){
+  var go = function(hash){ location.href = 'cat.html' + (hash || ''); };
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    while (t && t !== document.body) {
+      var tag = (t.tagName || '');
+      if (tag === 'BUTTON' || tag === 'A' || t.getAttribute('role') === 'button') {
+        var txt = (t.textContent || '');
+        if (txt.indexOf('开始探索') !== -1) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); go(''); return; }
+        if (txt.indexOf('图鉴') !== -1) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); go('#dex'); return; }
+        if (txt.indexOf('怎么玩') !== -1) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); go(''); return; }
+        if (txt.indexOf('四季世界') !== -1) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); return; }
+        break;
+      }
+      t = t.parentElement;
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

@@ -9,7 +9,7 @@ from rag import search
 load_dotenv()
 
 BASE_DIR = Path(__file__).parent
-UPLOAD_DIR = BASE_DIR / "uploads"
+UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR") or (BASE_DIR / "uploads"))
 UPLOAD_DIR.mkdir(exist_ok=True)
 
 app = Flask(__name__)
@@ -281,6 +281,48 @@ def explore_api():
             save_path.unlink(missing_ok=True)
         except Exception:
             pass
+
+
+@app.route("/cat.html")
+def cat_page():
+    return send_file(str(BASE_DIR / "cat.html"))
+
+
+@app.route("/api/cards")
+def api_cards():
+    from rag import CARDS
+    return jsonify({"cards": [
+        {"id": c["id"], "topic": c["topic"], "kid": c["kid"], "fact": c["fact"],
+         "source": c["source"], "confidence": c["confidence"]}
+        for c in CARDS
+    ]})
+
+
+@app.route("/api/sample")
+def api_sample():
+    import random
+    files = sorted((BASE_DIR / "eval" / "images").glob("cat_*.jpg"))
+    if not files:
+        return jsonify({"error": "no sample"}), 404
+    return send_file(str(random.choice(files)), mimetype="image/jpeg")
+
+
+@app.route("/api/ask", methods=["POST"])
+def api_ask():
+    data = request.get_json(silent=True) or {}
+    q = (data.get("question") or request.form.get("question") or "").strip()
+    if not q:
+        return jsonify({"success": False, "error": "缺少 question"}), 400
+    story = get_glm_story("小猫", "动物", question=q)
+    unknown = str(story.get("title", "")).strip() == "我还不知道"
+    return jsonify({
+        "success": True,
+        "unknown": unknown,
+        "title": story.get("title", ""),
+        "paragraphs": story.get("paragraphs", []),
+        "funFacts": story.get("funFacts", []),
+        "sources": story.get("sources", []),
+    })
 
 
 @app.route("/api/health", methods=["GET"])
