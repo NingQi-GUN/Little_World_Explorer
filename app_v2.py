@@ -93,8 +93,10 @@ def get_glm_story(label_cn, category_cn=None, question=None):
         + unknown_json + "\n"
         "否则严格只输出JSON（不要markdown、不要任何解释文字），格式如下：\n"
         '{"title":"简短标题不超过12字","paragraphs":["第一段不超过60字","第二段不超过60字"],'
-        '"funFacts":["趣味小知识1","趣味小知识2"]}\n'
-        "所有字段必填，总字数不超过150字。"
+        '"funFacts":["趣味小知识1","趣味小知识2"],"used":["C00","C14"]}\n'
+        "所有字段必填，总字数不超过150字。\n"
+        "【used 字段】只列你在故事里**实际用到**的卡片编号；资料里没用到的卡片不许列；"
+        "一张都没用就写 []。"
     )
     payload = {
         "model": "glm-4-flash",
@@ -118,12 +120,17 @@ def get_glm_story(label_cn, category_cn=None, question=None):
             story["paragraphs"] = ["你找到了" + label_cn + "。"]
         if not isinstance(story["funFacts"], list):
             story["funFacts"] = []
+        used = story.get("used")
+        picked = cards
+        if isinstance(used, list):
+            used_ids = [str(x).strip().upper() for x in used if isinstance(x, str)]
+            picked = [c for c in cards if c["id"] in used_ids] or cards
         if story.get("title", "").strip() == "我还不知道":
             story["sources"] = []
         else:
-            story["sources"] = [{"id": c["id"], "topic": c["topic"], "source": c["source"]} for c in cards]
+            story["sources"] = [{"id": c["id"], "topic": c["topic"], "source": c["source"]} for c in picked]
             story.setdefault("paragraphs", []).append(
-                "出处：" + "、".join(c["id"] + " " + c["topic"] for c in cards)
+                "出处：" + "、".join(c["id"] + " " + c["topic"] for c in picked)
             )
         return story
     except Exception as e:
