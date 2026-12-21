@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#133c2b">
-<title>小小探索家 · 遇见一只小猫</title>
+<title>今天遇见小猫了吗？ · 小小探索家</title>
 <style>
   :root{
     --cream:#fdf8ec; --ink:#1d3327; --muted:#66796d; --line:#e6dfcb;
@@ -62,7 +62,12 @@
   .view{animation:rise .4s ease both}
   .view[hidden]{display:none}
 
-  .hero{position:relative;border-radius:200px 200px 40px 40px;padding:clamp(26px,5vw,56px) clamp(18px,5vw,56px);
+  #view-home{position:relative}
+  .ear{position:absolute;top:-34px;width:118px;height:84px;z-index:0;background:linear-gradient(160deg,#fffdf7,#f6f0de);clip-path:polygon(50% 0%,94% 100%,6% 100%);filter:drop-shadow(0 8px 12px rgba(0,0,0,.20))}
+  .ear::after{content:"";position:absolute;left:28%;right:28%;top:36%;bottom:4%;background:#f7c7d3;clip-path:polygon(50% 0%,100% 100%,0 100%)}
+  .ear.left{left:86px;transform:rotate(-9deg)}
+  .ear.right{right:86px;transform:rotate(9deg)}
+  .hero{position:relative;z-index:1;border-radius:54px 54px 44px 44px;padding:clamp(26px,5vw,56px) clamp(18px,5vw,56px);
     background:linear-gradient(160deg,#fffdf7 0%,#f6f0de 100%);
     box-shadow:0 34px 90px rgba(0,0,0,.42), inset 0 1px 0 #fff;text-align:center;overflow:hidden}
   .hero::after{content:"";position:absolute;left:-15%;right:-15%;bottom:-45%;height:55%;
@@ -201,6 +206,16 @@
   #boot canvas{width:min(360px,70vw);height:min(360px,70vw)}
   .fade-in{animation:rise .5s ease both}
 
+  .title{margin:6px 0 4px;display:inline-block;font-family:"STKaiti","KaiTi","Kaiti SC","Kaiti TC","楷体","PingFang SC",serif;
+    font-size:clamp(40px,7.6vw,74px);font-weight:900;letter-spacing:2px;line-height:1.15;
+    color:#1d4a31}
+  .title .ch{display:inline-block;animation:letterBob 3.4s ease-in-out infinite;transform-origin:50% 100%;
+    background:linear-gradient(180deg,#59b874 0%,#23663f 52%,#0d2c1c 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-stroke:1.4px rgba(255,255,255,.95);
+    filter:drop-shadow(0 4px 0 rgba(255,255,255,.9)) drop-shadow(0 12px 16px rgba(20,70,40,.26))}
+  @supports not ((-webkit-background-clip:text) or (background-clip:text)){ .title .ch{color:#1b4a31;background:none} }
+  @keyframes letterBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
   .hero-deco{position:absolute;font-size:44px;opacity:.9;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25));z-index:3;animation:bob 4s ease-in-out infinite}
   .hero-deco.d1{left:-14px;top:-22px;font-size:56px;transform:rotate(-18deg);animation-delay:.4s}
   .hero-deco.d2{right:-10px;top:40%;font-size:46px;animation-delay:1.2s}
@@ -255,10 +270,12 @@
 <main>
   <!-- 主页面 -->
   <section id="view-home" class="view">
+    <span class="ear left" aria-hidden="true"></span>
+    <span class="ear right" aria-hidden="true"></span>
     <div class="hero">
       <span class="badge-line">🌼 芽芽的寻宝地图 · 小猫的秘密</span>
       <div><span class="mascot" aria-hidden="true">🐱</span><span class="speech">吱呀，我是芽芽！一起去找小猫吧～</span></div>
-      <h1>遇见一只小猫</h1>
+      <h1 id="hero-title" class="title" data-text="今天遇见小猫了吗？">今天遇见小猫了吗？</h1>
       <p class="clue">找一找谁走路轻轻的，长着胡须，还会喵喵叫。<br>拍下它，听一个带出处的小故事，再问一句「为什么」。</p>
       <div class="cta-row">
         <button id="btn-start" class="btn big primary">开始寻宝 →</button>
@@ -791,6 +808,16 @@
     $('#btn-sound').textContent = soundOn ? '🔊 声音开' : '🔇 声音关';
     if (!soundOn) stopSpeak();
   });
+
+  // 标题艺术字：逐字起伏
+  (function(){
+    var el = document.getElementById('hero-title');
+    if (!el) return;
+    var txt = el.getAttribute('data-text') || el.textContent || '';
+    el.innerHTML = txt.split('').map(function(ch, i){
+      return '<span class="ch" style="animation-delay:' + (i * 0.12).toFixed(2) + 's">' + esc(ch) + '</span>';
+    }).join('');
+  })();
 
   // ---------- 启动 ----------
   var savedSeason = 'spring';
