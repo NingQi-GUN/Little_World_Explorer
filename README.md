@@ -28,7 +28,7 @@
 | 生成 | 智谱 GLM-4-flash（免费额度） |
 | 检索 | 自写关键词 + 二字组合打分（30 张卡规模下 BM25/向量收益很低） |
 | 后端 | Flask 3 + flask-cors |
-| 前端 | Vite 构建的单文件 `index.html`（3 MB，gzip 后 1.9 MB） |
+| 前端 | **单文件 `cat.html`（只做猫的探索页）**：书页式首页、四季主题飘叶、翻页手册、彩色螺旋启动动画、三种上传方式、识别动画、故事+来源、追问、语音、30 张知识卡图鉴；旧的 27 任务页保留在 `/old.html` |
 | 安卓 | WebView 壳，复用同一份前端与后端（见 [android/README.md](android/README.md)） |
 
 ## 🚀 快速开始
@@ -61,12 +61,13 @@ python app_v2.py
 ## 📁 目录结构
 
 ```
-app_v2.py          Flask 服务（/api/recognize /api/explore /api/health /api/targets）
+app_v2.py          Flask 服务（/api/recognize /api/explore /api/ask /api/cards /api/sample /api/health /api/targets）
 rag.py             检索（关键词 + 二字组合）
 kb/facts.json      30 张猫知识卡（id/topic/fact/kid/keywords/source/confidence）
 tools.py           三个工具 + 模型决策 + dispatch
 explore.py         五步骨架 + 两个决策点（CLI 与 /api/explore 共用）
-index.html         前端（Vite 构建产物）；index.html.gz 预压缩版
+cat.html           新前端（只做猫，单文件）；「/」直接指向它
+index.html         旧版 27 任务首页（保留在 /old.html）；index.html.gz 预压缩版
 eval/              评测集、标签、基线与全部评测脚本
 docs/              方案文档（docx/md）、大纲、答辩 PPT、视频脚本
 android/           WebView 壳工程
@@ -77,7 +78,12 @@ dex.json           图鉴计数（工具产出）
 ## 📱 安卓版
 
 `android/` 目录是 WebView 壳 + 原生相机/相册/系统语音播报，业务与 Web 版共用。
-注意：改前端后需先 `python android/tools/sync_web_assets.py` 再重新打包，否则 App 里是旧页面。
+注意：改前端（`cat.html`）后需先 `python android/tools/sync_web_assets.py` 再重新打包；该脚本会把 `cat.html` 同步成 `assets/index.html` 并注入 `native-bridge.js`。
+
+## 📱 不想装 APK？
+
+平板/手机浏览器也可以：电脑上 `python app_v2.py`，手机连同一个 Wi-Fi，访问 `http://<电脑IP>:5000`。
+（http 下浏览器不允许实时摄像头，「拍一张」会自动退回系统相机/相册；「随机示例照片」、语音、追问都正常。）
 详见 [android/README.md](android/README.md)。
 
 ## ⚠️ 边界与声明
