@@ -137,9 +137,6 @@ def get_glm_story(label_cn, category_cn=None, question=None):
             story["sources"] = []
         else:
             story["sources"] = [{"id": c["id"], "topic": c["topic"], "source": c["source"]} for c in picked]
-            story.setdefault("paragraphs", []).append(
-                "出处：" + "、".join(c["id"] + " " + c["topic"] for c in picked)
-            )
         return story
     except Exception as e:
         app.logger.warning("GLM 失败或解析失败: " + str(e))
@@ -342,6 +339,11 @@ def list_targets():
 
 @app.route("/")
 def index():
+    return send_file(str(BASE_DIR / "cat.html"))
+
+
+@app.route("/old.html")
+def old_index():
     gz = BASE_DIR / "index.html.gz"
     if "gzip" in (request.headers.get("Accept-Encoding") or "") and gz.exists():
         resp = send_file(str(gz), mimetype="text/html")
