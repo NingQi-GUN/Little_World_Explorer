@@ -1039,6 +1039,54 @@ body[data-season="winter"] .scene-shade{
 }
 
 </style>
+<style id="mobile-fix">
+/* 手机端适配：标题过大导致横向溢出、浏览器整页缩小 → 这里收字号、允许换行、放大加载动画 */
+@media (max-width: 760px){
+  html, body { overflow-x: hidden; }
+  main { padding: 4px 10px 40px; }
+  header.top { padding: 10px 12px; gap: 6px; }
+  .brand { font-size: 14px; }
+  .brand small { font-size: 9px; letter-spacing: 1px; }
+  .top-actions .chip { padding: 6px 10px; font-size: 12px; }
+  .hero { padding: 22px 12px 26px !important; border-radius: 24px; }
+  .hero-vine { font-size: 20px; letter-spacing: 4px; top: -14px; }
+  .badge-line { font-size: 11px; padding: 5px 10px; letter-spacing: 0; }
+  .mascot { font-size: 62px; }
+  .speech { font-size: 11.5px; padding: 6px 8px; margin-left: 4px; }
+  .title { font-size: clamp(24px, 7.2vw, 36px) !important; letter-spacing: 0 !important; line-height: 1.25; display: block; }
+  .clue { font-size: 14px; line-height: 1.8; margin: 10px auto 16px; padding: 0 2px; }
+  .cta-row { gap: 8px; }
+  .cta-row > .btn, .cta-row > .ux-shine-btn, .cta-row > .ux-moose-btn { flex: 1 1 42% !important; width: auto !important; min-width: 0 !important; padding: 12px 8px !important; font-size: 15px !important; }
+  .seasons { gap: 6px; margin-top: 14px; }
+  .seasons .ux-season-btn, .season { font-size: 11.5px !important; letter-spacing: 0 !important; padding: 8px 6px !important; flex: 1 1 calc(50% - 6px); }
+  .hint { font-size: 11px; padding: 0 4px; }
+  .hero-deco { font-size: 30px; }
+  .hero-deco.d1 { font-size: 34px; left: -4px; top: -12px; }
+  .hero-deco.d2 { font-size: 28px; right: -2px; }
+  .hero-deco.d3 { font-size: 24px; left: -6px; }
+  .hero-deco.d4 { font-size: 30px; right: 5%; bottom: -14px; }
+  .panel { padding: 16px 12px; border-radius: 22px; }
+  .result-photo { width: 56px; height: 56px; }
+  .para { font-size: 16px; line-height: 1.9; }
+  .src { flex: 1 1 100%; }
+  .qchip { font-size: 13px; }
+  .rw-stage { width: min(92vw, 380px) !important; height: min(92vw, 380px) !important; min-height: 0 !important; }
+  #boot canvas { width: min(88vw, 340px) !important; height: min(88vw, 340px) !important; }
+  #boot h2 { font-size: 19px !important; letter-spacing: .12em !important; }
+  #boot p { font-size: 10px !important; letter-spacing: .2em !important; }
+}
+
+@media (max-width: 420px){
+  .title { font-size: clamp(22px, 7vw, 30px) !important; }
+  .hero { padding: 18px 8px 22px !important; }
+  .mascot { font-size: 54px; }
+  .speech { font-size: 11px; }
+  .cta-row > .btn, .cta-row > .ux-shine-btn, .cta-row > .ux-moose-btn { font-size: 14px !important; padding: 11px 6px !important; }
+  .seasons .ux-season-btn, .season { font-size: 11px !important; padding: 7px 4px !important; }
+  .clue { font-size: 13.5px; }
+  .hero-deco.d2 { display: none; }
+}
+</style>
 </head>
 <body data-season="spring">
 <div class="scene" aria-hidden="true">
