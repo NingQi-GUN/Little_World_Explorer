@@ -193,12 +193,6 @@ def recognize():
                 seen_labels.add(obj["label"])
 
         max_conf = max((o["confidence"] for o in unique_objects), default=0.0)
-        if max_conf >= 0.80:
-            tier = "sure"
-        elif max_conf >= 0.40:
-            tier = "guess"
-        else:
-            tier = "unsure"
 
         matched = bool(target_name) and (target_name in seen_labels)
         if matched:
@@ -214,6 +208,16 @@ def recognize():
             else:
                 detected_label = "神秘的东西"
                 confidence = 0.0
+
+        # 分级只看"小猫"自己的置信度（非目标时看最高分对象）。
+        # 以前取全场最高分：人像照片里人物 0.9 分，会把只有 0.2 分的猫抬成"确定找到"。
+        tier_conf = confidence if matched else max_conf
+        if tier_conf >= 0.80:
+            tier = "sure"
+        elif tier_conf >= 0.40:
+            tier = "guess"
+        else:
+            tier = "unsure"
 
         if tier == "unsure":
             story = None
