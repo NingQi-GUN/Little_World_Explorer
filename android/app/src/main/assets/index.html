@@ -1088,6 +1088,17 @@ body[data-season="winter"] .scene-shade{
   .hero-deco.d2 { display: none; }
 }
 </style>
+<style id="agent-ui">
+  .agent-zone { margin:10px 0 2px; }
+  #btn-agent { background:#eef6dc; border-color:#c9e2a0; color:#2c4a1c; }
+  #agent-box { margin-top:10px; text-align:left; background:#f7fbf0; border:1px solid #dcebc4; border-radius:14px; padding:12px 14px; }
+  .agent-title { font-weight:800; color:#1c4d31; margin-bottom:6px; }
+  .agent-steps { margin:0; padding-left:22px; line-height:1.85; font-size:13.5px; color:#34503f; word-break:break-all; }
+  .agent-steps li { margin:2px 0; }
+  .agent-tools { margin-top:8px; font-size:12.5px; color:#4a6a3a; }
+  .tool-chip { display:inline-block; margin-left:6px; padding:2px 8px; border-radius:999px; background:#e8f4d2; color:#2f5a1f; font-weight:700; }
+  .agent-note { margin-top:6px; font-size:11.5px; color:#7a8d7d; }
+</style>
 </head>
 <body data-season="spring">
 <div class="scene" aria-hidden="true">
@@ -1317,6 +1328,7 @@ body[data-season="winter"] .scene-shade{
   var curBatch = [];
   var askBusy = false;
   var lastPhotoUrl = '';
+  var lastFile = null;
 
   var $ = function(s, r){ return (r || document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -1519,6 +1531,7 @@ body[data-season="winter"] .scene-shade{
     loadingWithPhoto(file, 'AI 小侦探正在看照片…');
     var startedAt = performance.now();
     stopSpeak();
+    lastFile = file;
     var fd = new FormData();
     fd.append('image', file, file.name || 'photo.jpg');
     fd.append('targetName', CAT);
@@ -1599,6 +1612,7 @@ body[data-season="winter"] .scene-shade{
       sourceBlock(story.sources) +
       ((story.funFacts && story.funFacts.length)
         ? '<div class="facts">' + story.funFacts.map(function(f){ return '<div class="f">✦ ' + esc(f) + '</div>'; }).join('') + '</div>' : '') +
+      '<div class="agent-zone"><button class="btn small" id="btn-agent">🧭 看看芽芽的五步</button><div id="agent-box" hidden></div></div>' +
       '<div class="row"><button class="btn primary" id="btn-run">🤔 我再问问</button>' +
       '<button class="btn" id="btn-again">📷 再拍一张</button>' +
       '<button class="btn ghost" id="btn-home2">🏠 回首页</button></div>' +
@@ -1615,7 +1629,38 @@ body[data-season="winter"] .scene-shade{
     });
     $('#btn-again').addEventListener('click', goHome);
     $('#btn-home2').addEventListener('click', goHome);
+    var agb = $('#btn-agent'); if (agb) agb.addEventListener('click', showAgentSteps);
   }
+
+  // ---------- Agent 五步（/api/explore） ----------
+  function showAgentSteps(){
+    var box = $('#agent-box'); if (!box) return;
+    box.hidden = false;
+    if (!lastFile) { box.innerHTML = '<div class="agent-note">照片已经不在内存里了，重新拍一张再看～</div>'; return; }
+    box.innerHTML = '<div class="agent-note">🧭 芽芽正在一步一步想…</div>';
+    var fd = new FormData();
+    fd.append('image', lastFile, lastFile.name || 'photo.jpg');
+    fetch(API + '/api/explore', { method:'POST', body: fd })
+      .then(function(r){ if (!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function(d){
+        var steps = d.steps || [];
+        var html = '<div class="agent-title">🧭 芽芽的五步（Agent 工作流）</div><ol class="agent-steps">';
+        html += steps.map(function(s){
+          var x = String(s).replace(/\s+/g, ' ').replace(/^[①②③④⑤]\s*/, '').replace('cat 最高置信度', '小猫最高置信度');
+          x = x.replace(/^拍照：[^ ]*(?:\s|$)/, '拍照：收到你刚才拍的照片 ');
+          return '<li>' + esc(x) + '</li>';
+        }).join('');
+        html += '</ol>';
+        var calls = d.toolCalls || [];
+        if (calls.length) {
+          html += '<div class="agent-tools">🛠 模型自己决定调用的工具：' + calls.map(function(c){ return '<span class="tool-chip">' + esc(c.name || '?') + '</span>'; }).join('') + '</div>';
+        }
+        html += '<div class="agent-note">这五步是这次请求真实跑出来的（/api/explore）。</div>';
+        box.innerHTML = html;
+      })
+      .catch(function(){ box.innerHTML = '<div class="agent-note">这一步没跑通，再点一次试试～</div>'; });
+  }
+
 
   // ---------- 追问 ----------
   function pickQuestions(){
