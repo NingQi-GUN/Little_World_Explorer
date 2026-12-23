@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, send_file
+from flask import Flask, request, jsonify, send_file, send_from_directory
 from flask_cors import CORS
 from ultralytics import YOLO
 from pathlib import Path
@@ -302,6 +302,13 @@ def _send_cat_html():
     return send_file(str(src))
 
 
+@app.route("/web/")
+@app.route("/web/<path:filename>")
+def web_page(filename="index.html"):
+    """组件化新版前端（web/ 目录：index.html + css + js 模块 + assets）。"""
+    return send_from_directory(str(BASE_DIR / "web"), filename)
+
+
 @app.route("/cat.html")
 def cat_page():
     return _send_cat_html()
@@ -361,6 +368,9 @@ def list_targets():
 
 @app.route("/")
 def index():
+    # USE_WEB=1 时切到组件化新版；默认仍服务已验证的单文件 cat.html（可一键回滚）
+    if os.getenv("USE_WEB") == "1" and (BASE_DIR / "web" / "index.html").exists():
+        return send_from_directory(str(BASE_DIR / "web"), "index.html")
     return _send_cat_html()
 
 

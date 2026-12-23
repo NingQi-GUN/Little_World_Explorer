@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<base href="/web/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#133c2b">
+<title>今天遇见小猫了吗？ · 小小探索家</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-season="spring">
+
+<div class="scene" aria-hidden="true">
+  <img class="scene-bg-layer is-on" data-season="spring" alt="" decoding="async" src="assets/scene-1.webp">
+  <img class="scene-bg-layer" data-season="summer" alt="" decoding="async" src="assets/scene-2.webp">
+  <img class="scene-bg-layer" data-season="autumn" alt="" decoding="async" src="assets/scene-3.webp">
+  <img class="scene-bg-layer" data-season="winter" alt="" decoding="async" src="assets/scene-4.webp">
+  <div class="scene-shade"></div>
+  <div class="hill"></div>
+  <div class="ray"></div>
+  <span class="lf"></span><span class="lf"></span><span class="lf"></span><span class="lf"></span>
+  <span class="lf"></span><span class="lf"></span><span class="lf"></span><span class="lf"></span>
+  <span class="lf"></span><span class="lf"></span><span class="lf"></span><span class="lf"></span>
+  <span class="lf"></span><span class="lf"></span><span class="lf"></span><span class="lf"></span>
+  <span class="lf"></span><span class="lf"></span><span class="lf"></span><span class="lf"></span>
+  <span class="lf"></span><span class="lf"></span><span class="lf"></span><span class="lf"></span>
+  <i class="spark" style="left:12%;top:22%"></i><i class="spark" style="left:78%;top:16%;animation-delay:1s"></i>
+  <i class="spark" style="left:30%;top:70%;animation-delay:.5s"></i><i class="spark" style="left:64%;top:62%;animation-delay:1.6s"></i>
+  <i class="spark" style="left:88%;top:44%;animation-delay:2s"></i><i class="spark" style="left:6%;top:56%;animation-delay:.2s"></i>
+  <span class="fly" style="top:26%;animation-duration:22s">🦋</span>
+  <span class="fly" style="top:58%;animation-duration:30s;animation-delay:-8s">🦋</span>
+</div>
+
+<!-- 启动动画 -->
+<div id="boot">
+  <div class="rw-stage"><div class="rw-loader" data-rainbow aria-hidden="true"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42"></i><i style="--i:43"></i><i style="--i:44"></i><i style="--i:45"></i><i style="--i:46"></i><i style="--i:47"></i><i style="--i:48"></i><i style="--i:49"></i><i style="--i:50"></i><i style="--i:51"></i><i style="--i:52"></i><i style="--i:53"></i><i style="--i:54"></i><i style="--i:55"></i><i style="--i:56"></i><i style="--i:57"></i><i style="--i:58"></i><i style="--i:59"></i><i style="--i:60"></i><i style="--i:61"></i><i style="--i:62"></i><i style="--i:63"></i><i style="--i:64"></i><i style="--i:65"></i><i style="--i:66"></i><i style="--i:67"></i><i style="--i:68"></i><i style="--i:69"></i><i style="--i:70"></i><i style="--i:71"></i><i style="--i:72"></i><i style="--i:73"></i><i style="--i:74"></i><i style="--i:75"></i><i style="--i:76"></i><i style="--i:77"></i><i style="--i:78"></i><i style="--i:79"></i><i style="--i:80"></i><i style="--i:81"></i><i style="--i:82"></i><i style="--i:83"></i><i style="--i:84"></i><i style="--i:85"></i><i style="--i:86"></i><i style="--i:87"></i><i style="--i:88"></i><i style="--i:89"></i><i style="--i:90"></i><i style="--i:91"></i><i style="--i:92"></i><i style="--i:93"></i><i style="--i:94"></i><i style="--i:95"></i><i style="--i:96"></i><i style="--i:97"></i><i style="--i:98"></i><i style="--i:99"></i><i style="--i:100"></i></div></div>
+  <h2>森林正在醒来…</h2>
+  <p>LITTLE WORLD IS LOADING</p>
+</div>
+
+<header class="top">
+  <div class="brand">🌱 小小探索家 · 星瞳AI<small>LITTLE WORLD EXPLORER</small></div>
+  <div class="top-actions">
+    <button id="btn-dex" class="chip">📖 我的知识卡 <b id="dex-count">0/30</b></button>
+    <button id="btn-sound" class="chip">🔊 声音开</button>
+  </div>
+</header>
+
+<div id="cat-loader" class="rw-layer" aria-hidden="true">
+  <div class="rw-stage"><div class="rw-loader" data-rainbow aria-hidden="true"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42"></i><i style="--i:43"></i><i style="--i:44"></i><i style="--i:45"></i><i style="--i:46"></i><i style="--i:47"></i><i style="--i:48"></i><i style="--i:49"></i><i style="--i:50"></i><i style="--i:51"></i><i style="--i:52"></i><i style="--i:53"></i><i style="--i:54"></i><i style="--i:55"></i><i style="--i:56"></i><i style="--i:57"></i><i style="--i:58"></i><i style="--i:59"></i><i style="--i:60"></i><i style="--i:61"></i><i style="--i:62"></i><i style="--i:63"></i><i style="--i:64"></i><i style="--i:65"></i><i style="--i:66"></i><i style="--i:67"></i><i style="--i:68"></i><i style="--i:69"></i><i style="--i:70"></i><i style="--i:71"></i><i style="--i:72"></i><i style="--i:73"></i><i style="--i:74"></i><i style="--i:75"></i><i style="--i:76"></i><i style="--i:77"></i><i style="--i:78"></i><i style="--i:79"></i><i style="--i:80"></i><i style="--i:81"></i><i style="--i:82"></i><i style="--i:83"></i><i style="--i:84"></i><i style="--i:85"></i><i style="--i:86"></i><i style="--i:87"></i><i style="--i:88"></i><i style="--i:89"></i><i style="--i:90"></i><i style="--i:91"></i><i style="--i:92"></i><i style="--i:93"></i><i style="--i:94"></i><i style="--i:95"></i><i style="--i:96"></i><i style="--i:97"></i><i style="--i:98"></i><i style="--i:99"></i><i style="--i:100"></i></div></div>
+  <b id="cat-loader-text">翻开玩法小手册…</b>
+  <span>LITTLE WORLD IS LOADING</span>
+</div>
+
+<main>
+  <!-- 主页面 -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <span class="ribbon">只研究小猫 · 30 个秘密</span>
+      <span class="badge-line">🌼 芽芽的寻宝地图 · 小猫的秘密</span>
+      <div><span class="mascot" aria-hidden="true">🐱</span><span class="speech">吱呀，我是芽芽！一起去找小猫吧～</span></div>
+      <h1 id="hero-title" class="title" data-text="今天遇见小猫了吗？">今天遇见小猫了吗？</h1>
+      <svg class="brush" viewBox="0 0 340 18" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M6 11 C 70 5, 140 15, 172 9 S 272 5, 334 11"/>
+      </svg>
+      <div class="paws" aria-hidden="true">🐾 🐾 🐾</div>
+      <p class="clue">找一找谁走路轻轻的，长着胡须，还会喵喵叫。<br>拍下它，听一个带出处的小故事，再问一句「为什么」。</p>
+      <div class="cta-row">
+<!-- From Uiverse.io by barisdogansutcu - https://uiverse.io/barisdogansutcu/big-moose-69
+             MIT License, Copyright (c) barisdogansutcu (Barış Doğan Sütçü) -->
+        <button id="btn-start" class="ux-moose-btn" type="button" aria-label="开始寻宝">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36px" height="36px" class="ux-moose__icon" aria-hidden="true">
+            <rect width="36" height="36" x="0" y="0" fill="#fdd835"></rect>
+            <path fill="#e53935" d="M38.67,42H11.52C11.27,40.62,11,38.57,11,36c0-5,0-11,0-11s1.44-7.39,3.22-9.59 c1.67-2.06,2.76-3.48,6.78-4.41c3-0.7,7.13-0.23,9,1c2.15,1.42,3.37,6.67,3.81,11.29c1.49-0.3,5.21,0.2,5.5,1.28 C40.89,30.29,39.48,38.31,38.67,42z"></path>
+            <path fill="#b71c1c" d="M39.02,42H11.99c-0.22-2.67-0.48-7.05-0.49-12.72c0.83,4.18,1.63,9.59,6.98,9.79 c3.48,0.12,8.27,0.55,9.83-2.45c1.57-3,3.72-8.95,3.51-15.62c-0.19-5.84-1.75-8.2-2.13-8.7c0.59,0.66,3.74,4.49,4.01,11.7 c0.03,0.83,0.06,1.72,0.08,2.66c4.21-0.15,5.93,1.5,6.07,2.35C40.68,33.85,39.8,38.9,39.02,42z"></path>
+            <path fill="#212121" d="M35,27.17c0,3.67-0.28,11.2-0.42,14.83h-2C32.72,38.42,33,30.83,33,27.17 c0-5.54-1.46-12.65-3.55-14.02c-1.65-1.08-5.49-1.48-8.23-0.85c-3.62,0.83-4.57,1.99-6.14,3.92L15,16.32 c-1.31,1.6-2.59,6.92-3,8.96v10.8c0,2.58,0.28,4.61,0.54,5.92H10.5c-0.25-1.41-0.5-3.42-0.5-5.92l0.02-11.09 c0.15-0.77,1.55-7.63,3.43-9.94l0.08-0.09c1.65-2.03,2.96-3.63,7.25-4.61c3.28-0.76,7.67-0.25,9.77,1.13 C33.79,13.6,35,22.23,35,27.17z"></path>
+            <path fill="#01579b" d="M17.165,17.283c5.217-0.055,9.391,0.283,9,6.011c-0.391,5.728-8.478,5.533-9.391,5.337 c-0.913-0.196-7.826-0.043-7.696-5.337C9.209,18,13.645,17.32,17.165,17.283z"></path>
+            <path fill="#212121" d="M40.739,37.38c-0.28,1.99-0.69,3.53-1.22,4.62h-2.43c0.25-0.19,1.13-1.11,1.67-4.9 c0.57-4-0.23-11.79-0.93-12.78c-0.4-0.4-2.63-0.8-4.37-0.89l0.1-1.99c1.04,0.05,4.53,0.31,5.71,1.49 C40.689,24.36,41.289,33.53,40.739,37.38z"></path>
+            <path fill="#81d4fa" d="M10.154,20.201c0.261,2.059-0.196,3.351,2.543,3.546s8.076,1.022,9.402-0.554 c1.326-1.576,1.75-4.365-0.891-5.267C19.336,17.287,12.959,16.251,10.154,20.201z"></path>
+            <path fill="#212121" d="M17.615,29.677c-0.502,0-0.873-0.03-1.052-0.069c-0.086-0.019-0.236-0.035-0.434-0.06 c-5.344-0.679-8.053-2.784-8.052-6.255c0.001-2.698,1.17-7.238,8.986-7.32l0.181-0.002c3.444-0.038,6.414-0.068,8.272,1.818 c1.173,1.191,1.712,3,1.647,5.53c-0.044,1.688-0.785,3.147-2.144,4.217C22.785,29.296,19.388,29.677,17.615,29.677z M17.086,17.973 c-7.006,0.074-7.008,4.023-7.008,5.321c-0.001,3.109,3.598,3.926,6.305,4.27c0.273,0.035,0.48,0.063,0.601,0.089 c0.563,0.101,4.68,0.035,6.855-1.732c0.865-0.702,1.299-1.57,1.326-2.653c0.051-1.958-0.301-3.291-1.073-4.075 c-1.262-1.281-3.834-1.255-6.825-1.222L17.086,17.973z"></path>
+            <path fill="#e1f5fe" d="M15.078,19.043c1.957-0.326,5.122-0.529,4.435,1.304c-0.489,1.304-7.185,2.185-7.185,0.652 C12.328,19.467,15.078,19.043,15.078,19.043z"></path>
+          </svg>
+          <span class="ux-moose__now" aria-hidden="true">出发！</span>
+          <span class="ux-moose__play" aria-hidden="true">开始寻宝</span>
+        </button>
+        <!-- From Uiverse.io by adeladel522 - https://uiverse.io/adeladel522/giant-earwig-69
+             MIT License, Copyright (c) satyamchaudharydev, satyamchaudharydev (satyam), adeladel522 -->
+        <button id="btn-manual" class="ux-shine-btn" type="button">
+          <span>翻页手册</span>
+          <svg fill="currentColor" viewBox="0 0 24 24" class="ux-shine-icon" aria-hidden="true">
+            <path clip-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z" fill-rule="evenodd"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="seasons" role="group" aria-label="换一个季节">
+        <button class="season ux-season-btn active" data-season="spring" aria-pressed="true"><span class="e">🌿</span>春 · 绿野晨光</button>
+        <button class="season ux-season-btn" data-season="summer" aria-pressed="false"><span class="e">🌸</span>夏 · 樱廊晚风</button>
+        <button class="season ux-season-btn" data-season="autumn" aria-pressed="false"><span class="e">🍁</span>秋 · 枫火秋声</button>
+        <button class="season ux-season-btn" data-season="winter" aria-pressed="false"><span class="e">❄️</span>冬 · 雾杉秘境</button>
+      </div>
+      <p class="hint">芽芽只研究小猫——拍到别的动物也能认出来，只是不讲它的故事。</p>
+      <span class="corner-fold" aria-hidden="true"></span>
+    </div>
+    <span class="hero-vine" aria-hidden="true">🍃🍃🍃</span>
+    <span class="hero-deco d1" aria-hidden="true">🌿</span>
+    <span class="hero-deco d2" aria-hidden="true">🐾</span>
+    <span class="hero-deco d3" aria-hidden="true">🍄</span>
+    <span class="hero-deco d4" aria-hidden="true">🌼</span>
+  </section>
+
+  <!-- 识别中 -->
+  <section id="view-loading" class="view" hidden>
+    <div class="panel">
+      <div class="scan-wrap">
+        <div class="scan-frame">
+          <img id="scan-img" alt="正在识别的照片">
+          <span class="scan-line"></span>
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+        </div>
+        <div class="scan-rw rw-stage"><div class="rw-loader" data-rainbow aria-hidden="true"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42"></i><i style="--i:43"></i><i style="--i:44"></i><i style="--i:45"></i><i style="--i:46"></i><i style="--i:47"></i><i style="--i:48"></i><i style="--i:49"></i><i style="--i:50"></i><i style="--i:51"></i><i style="--i:52"></i><i style="--i:53"></i><i style="--i:54"></i><i style="--i:55"></i><i style="--i:56"></i><i style="--i:57"></i><i style="--i:58"></i><i style="--i:59"></i><i style="--i:60"></i><i style="--i:61"></i><i style="--i:62"></i><i style="--i:63"></i><i style="--i:64"></i><i style="--i:65"></i><i style="--i:66"></i><i style="--i:67"></i><i style="--i:68"></i><i style="--i:69"></i><i style="--i:70"></i><i style="--i:71"></i><i style="--i:72"></i><i style="--i:73"></i><i style="--i:74"></i><i style="--i:75"></i><i style="--i:76"></i><i style="--i:77"></i><i style="--i:78"></i><i style="--i:79"></i><i style="--i:80"></i><i style="--i:81"></i><i style="--i:82"></i><i style="--i:83"></i><i style="--i:84"></i><i style="--i:85"></i><i style="--i:86"></i><i style="--i:87"></i><i style="--i:88"></i><i style="--i:89"></i><i style="--i:90"></i><i style="--i:91"></i><i style="--i:92"></i><i style="--i:93"></i><i style="--i:94"></i><i style="--i:95"></i><i style="--i:96"></i><i style="--i:97"></i><i style="--i:98"></i><i style="--i:99"></i><i style="--i:100"></i></div></div>
+        <p id="loading-text">AI 小侦探正在看照片…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结果 -->
+  <section id="view-result" class="view" hidden>
+    <div class="panel" id="result-card"></div>
+  </section>
+</main>
+
+<input id="album-input" type="file" accept="image/*" hidden>
+<input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
+
+<!-- 选择上传方式 -->
+<div id="upload-overlay" class="overlay" hidden>
+  <div class="modal upload-modal" style="width:min(760px,100%)">
+    <button class="close" id="upload-close">✕</button>
+    <h3>🌿 怎么把小猫给芽芽看？</h3>
+    <p class="sub" style="margin:0">三种方式，选一种就行。</p>
+    <div class="upload-opts">
+      <button class="opt" id="opt-camera"><span class="ico">📷</span><b>拍一张</b><small>打开摄像头，现场拍到小猫</small></button>
+      <button class="opt" id="opt-album"><span class="ico">🖼️</span><b>从相册选</b><small>选一张已经拍好的照片</small></button>
+      <button class="opt" id="opt-sample"><span class="ico">🎲</span><b>随机示例照片</b><small>没有照片？先看看演示</small></button>
+    </div>
+  </div>
+</div>
+
+<!-- 摄像头 -->
+<div id="camera-overlay" class="overlay" hidden>
+  <div class="modal">
+    <button class="close" id="cam-close">✕</button>
+    <h3>📷 把小猫放进画面里</h3>
+    <video id="cam-video" autoplay playsinline muted></video>
+    <div class="row" style="justify-content:center"><button id="cam-shoot" class="btn primary">📸 拍下来</button></div>
+  </div>
+</div>
+
+<!-- 玩法手册：书本式翻页 -->
+<div id="manual-overlay" class="overlay manual-overlay" role="dialog" aria-modal="true" aria-labelledby="manual-title" aria-hidden="true" hidden>
+  <div class="manual-viewport">
+    <div class="manual-top">
+      <div class="manual-heading">
+        <span class="manual-kicker">📖 玩法小手册</span>
+        <div class="manual-heading-row">
+          <h3 class="manual-title" id="manual-title">翻开小猫的秘密</h3>
+          <span class="manual-progress" id="manual-progress">1 / 3 跨页</span>
+        </div>
+      </div>
+    </div>
+    <button class="close manual-close" id="manual-close" type="button" aria-label="关闭手册">✕</button>
+    <div class="manual-stage" id="manual-stage">
+      <div class="manual-tilt" id="manual-tilt">
+        <div class="manual-book" id="manual-book" aria-live="polite">
+          <div class="manual-book__base" aria-hidden="true"></div>
+          <div class="manual-book__inner" id="manual-inner">
+            <div class="manual-page left" id="manual-page-left"></div>
+            <div class="manual-page right" id="manual-page-right"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="manual-dots" id="manual-dots" role="tablist" aria-label="手册跨页"></div>
+    <div class="manual-controls">
+      <button class="manual-prev" id="manual-prev" type="button">← 上一页</button>
+      <!-- From Uiverse.io by TemRevil - https://uiverse.io/TemRevil/slippery-fox-2
+           MIT License, Copyright (c) TemRevil (Tem Revil) -->
+      <button class="ux-charge" id="m-next" type="button" aria-label="翻到下一页">
+        <span class="ux-charge__sweep" aria-hidden="true">
+          <i class="ux-charge__cir ux-charge__cir--1 ux-charge__blur"></i>
+          <i class="ux-charge__cir ux-charge__cir--2 ux-charge__blur"></i>
+          <i class="ux-charge__cir ux-charge__cir--3 ux-charge__blur"></i>
+          <i class="ux-charge__cir ux-charge__cir--4 ux-charge__blur"></i>
+          <i class="ux-charge__cir ux-charge__cir--5 ux-charge__blur"></i>
+          <i class="ux-charge__cir ux-charge__cir--6 ux-charge__blur"></i>
+        </span>
+        <span class="ux-charge__label" id="m-next-label">翻到下一页</span>
+      </button>
+    </div>
+    <p class="manual-hint">拖动书页翻页 · 点左 / 右书页也可以 · 按 Esc 合上</p>
+  </div>
+</div>
+
+<!-- 知识卡图鉴 -->
+<div id="dex-overlay" class="overlay" hidden>
+  <div class="modal">
+    <button class="close" id="dex-close">✕</button>
+    <h3>📖 我的知识卡</h3>
+    <p class="sub" style="margin-bottom:0">每听到一个知识点，就会点亮一张猫的小卡片。卡片上的题目就是你可以问我的问题。</p>
+    <div class="bars"><i id="dex-bar" style="width:0%"></i></div>
+    <div class="dex-progress"><span id="dex-text">已点亮 0 / 30</span>
+      <button id="btn-reset" class="btn small ghost">清空记录</button></div>
+    <div id="dex-grid" class="dex-grid"></div>
+  </div>
+</div>
+
+<!-- 单卡详情 -->
+<div id="card-overlay" class="overlay" hidden>
+  <div class="modal card-detail" id="card-detail"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
