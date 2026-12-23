@@ -330,7 +330,7 @@ python explore.py eval\images\cat_001.jpg 猫几岁了  # 决策B
 | CLS | 0 | 0 |
 | 传输大小 | 3021 KiB | **1885 KiB**（−37.6%） |
 
-> 注：7.7 的 Lighthouse 数据是旧首页 index.html（Vite 版）的实测；新版猫页 cat.html 只做了 gzip 体积实测（340 KB → 201 KB，−41%），尚未重跑 Lighthouse。
+> 注：上表为旧首页 index.html（Vite 版）的实测。**12.23 复测新版猫页 cat.html**（Lighthouse 13.6，Mobile 模拟，单页加载）：**性能 82 分 / FCP 1.9 s / LCP 1.9 s / TBT 560 ms / CLS 0 / Speed Index 4.2 s**；gzip 后 340 KB → 201 KB（−41%）。
 
 > 说明：前端是 Vite 构建的单文件（3 MB），gzip 后 1.9 MB；压缩比 0.61，因内含大量 base64 图片。Lighthouse 量到的是首次内容绘制（原版 React 层），页面末尾的"交互增强层"脚本会再渲染一遍。
 
@@ -368,7 +368,7 @@ python explore.py eval\images\cat_001.jpg 猫几岁了  # 决策B
 - 正样本仍只有 3 只猫，泛化能力有限；
 - 负样本误认率 45.5%（毛绒玩具、猫形蛋糕、白绒小狗背影），靠"我猜"档与不点亮图鉴兜住；
 - 故事生成 5.0 s 是延迟大头；
-- 首屏仍 10.3 s，base64 图片压不动；
+- 首屏 FCP 1.9 s（12.23 Lighthouse，Mobile）已可接受，但 TBT 560 ms 仍偏高（19 个动画元素）；
 - 安卓 APK 为 11.30 构建（旧界面），最终版需同步 `cat.html` 后重新打包并在真机复测；
 - 3 条图像类样本不进分母，样本量 73 偏小。
 
