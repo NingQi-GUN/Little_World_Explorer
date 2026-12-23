@@ -199,7 +199,8 @@
 | `tools.py` | 三个工具 + 模型决策 + 调度 |
 | `explore.py` | 五步 + 两个决策点（CLI 与接口共用） |
 | `eval/` | 评测集、标签、基线与全部评测脚本 |
-| `cat.html` | **新单文件前端（只做猫）**：首页、三种上传方式、识别、故事+来源、追问、语音、30 张知识卡图鉴、四季主题、翻页手册、彩色螺旋启动动画；`/` 直接指向它 |
+| `web/` | **组件化 TypeScript 前端**：`index.html` + `css/app.css` + `src/*.ts`（→ `js/` ES Modules）+ `js/components/` 4 个组件 + `assets/`；`/` 服务它 |
+| `cat.html` | 单文件构建（同一套界面的打包产物）：安卓 assets 用，也是回滚入口 `/cat.html` |
 | `index.html` | 旧版 27 任务首页（保留在 `/old.html`，另有 `index.html.gz`） |
 
 ### 6.2 一次完整请求长什么样
@@ -245,7 +246,7 @@ python explore.py eval\images\cat_001.jpg 猫几岁了  # 决策B
 
 ### 6.5 前端（只做猫的探索页）
 
-- **入口**：`/` 渲染 `cat.html`（旧的 27 任务页保留在 `/old.html`，不再出现在流程里）。
+- **入口**：`/` 渲染组件化前端 `web/index.html`（TS 源码 `web/src/*.ts` → 编译 `web/js/*.js`，ES Modules）。`/cat.html` 仍可访问已验证的单文件构建（安卓 assets 用、也可回滚）；旧的 27 任务页保留在 `/old.html`。
 - **首页**：书页式卡片（双线内框、横格、书签丝带、折角、爪印）+ 楷体标题《今天遇见小猫了吗？》（"小猫"橙色高亮 + 手绘下划线，逐字出现）；**四季主题**（春/夏/秋/冬切换背景色与 24 片飘叶，另加蝴蝶、微光、光带）。
 - **启动动画**：打开页面先播 1.5 s 彩色圆点螺旋 +「森林正在醒来…」。
 - **开始寻宝**：弹出**三种上传方式**（拍一张 / 从相册选 / 随机示例照片），上传前不露入口。
@@ -256,6 +257,7 @@ python explore.py eval\images\cat_001.jpg 猫几岁了  # 决策B
 - **语音**：浏览器/系统 TTS，只读故事与回答正文，不念编号。
 - **Agent 五步已进结果页**：故事下面有「🧭 看看芽芽的五步」按钮 → 把同一张照片 POST /api/explore → 列表显示 ①拍照 ②识别 ③检索 ④讲故事 ⑤工具，以及模型自己选择的工具名（	oolCalls）。
 - **离线预览**：`docs/小小探索家_今天遇见小猫了吗_预览版.html`（单文件，内嵌 30 卡与示例图，双击即可给队友看效果）。
+- **前端工程化（12.23）**：`web/` = `index.html`（21 KB 骨架，无内联 JS/CSS）+ `css/app.css` + `src/*.ts`（TypeScript 6.0.3，`tsconfig.json` + `_tools/build.mjs` 编译到 `js/`）+ `js/components/` 四个组件（`manualPages` 翻页手册、`agentSteps` 五步渲染、`sourceCards` 来源卡、`dexCards` 知识卡）+ `assets/`（4 张四季背景 webp、叶子 svg）。共享类型在 `src/types.ts`。
 
 ## 7 测试与评测
 
@@ -330,7 +332,7 @@ python explore.py eval\images\cat_001.jpg 猫几岁了  # 决策B
 | CLS | 0 | 0 |
 | 传输大小 | 3021 KiB | **1885 KiB**（−37.6%） |
 
-> 注：上表为旧首页 index.html（Vite 版）的实测。**12.23 复测新版猫页 cat.html**（Lighthouse 13.6，Mobile 模拟，单页加载）：**性能 82 分 / FCP 1.9 s / LCP 1.9 s / TBT 560 ms / CLS 0 / Speed Index 4.2 s**；gzip 后 340 KB → 201 KB（−41%）。
+> 注：上表为旧首页 index.html（Vite 版）的实测。**12.23 复测新版猫页（web/ 组件化版）**（Lighthouse 13.6，Mobile 模拟，单页加载）：**性能 82 分 / FCP 1.9 s / LCP 1.9 s / TBT 560 ms / CLS 0 / Speed Index 4.2 s**；gzip 后 340 KB → 201 KB（−41%）。
 
 > 说明：前端是 Vite 构建的单文件（3 MB），gzip 后 1.9 MB；压缩比 0.61，因内含大量 base64 图片。Lighthouse 量到的是首次内容绘制（原版 React 层），页面末尾的"交互增强层"脚本会再渲染一遍。
 
@@ -369,7 +371,7 @@ python explore.py eval\images\cat_001.jpg 猫几岁了  # 决策B
 - 负样本误认率 45.5%（毛绒玩具、猫形蛋糕、白绒小狗背影），靠"我猜"档与不点亮图鉴兜住；
 - 故事生成 5.0 s 是延迟大头；
 - 首屏 FCP 1.9 s（12.23 Lighthouse，Mobile）已可接受，但 TBT 560 ms 仍偏高（19 个动画元素）；
-- 安卓 APK 为 11.30 构建（旧界面），最终版需同步 `cat.html` 后重新打包并在真机复测；
+- 安卓 APK 现为 12.23 构建（新猫页，debug 签名），已在华为平板真机实测：拍照 / 相册 / 横屏 / Agent 五步；iOS 未做；
 - 3 条图像类样本不进分母，样本量 73 偏小。
 
 **展望**

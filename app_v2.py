@@ -368,8 +368,11 @@ def list_targets():
 
 @app.route("/")
 def index():
-    # USE_WEB=1 时切到组件化新版；默认仍服务已验证的单文件 cat.html（可一键回滚）
-    if os.getenv("USE_WEB") == "1" and (BASE_DIR / "web" / "index.html").exists():
+    # 12.23 起默认：组件化 TypeScript 版 web/（/web/ 路径与 <base href> 匹配）。
+    # 回滚：设环境变量 USE_CAT=1，或直接访问 /cat.html（已验证的单文件构建）。
+    if os.getenv("USE_CAT") == "1":
+        return _send_cat_html()
+    if (BASE_DIR / "web" / "index.html").exists():
         return send_from_directory(str(BASE_DIR / "web"), "index.html")
     return _send_cat_html()
 
