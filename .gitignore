@@ -12,3 +12,5 @@ uploads/
 .DS_Store
 Thumbs.db
 eval/_raw/
+
+*.apk
