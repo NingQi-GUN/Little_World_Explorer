@@ -284,9 +284,27 @@ def explore_api():
             pass
 
 
+def _send_cat_html():
+    """新猫页也走 gzip（浏览器自动解压）。cat.html 一改，下一次请求自动重压。"""
+    import gzip as _gzip
+    src = BASE_DIR / "cat.html"
+    gz = BASE_DIR / "cat.html.gz"
+    try:
+        if (not gz.exists()) or gz.stat().st_mtime < src.stat().st_mtime:
+            gz.write_bytes(_gzip.compress(src.read_bytes(), 9))
+        if "gzip" in (request.headers.get("Accept-Encoding") or "") and gz.exists():
+            resp = send_file(str(gz), mimetype="text/html")
+            resp.headers["Content-Encoding"] = "gzip"
+            resp.headers["Vary"] = "Accept-Encoding"
+            return resp
+    except Exception:
+        pass
+    return send_file(str(src))
+
+
 @app.route("/cat.html")
 def cat_page():
-    return send_file(str(BASE_DIR / "cat.html"))
+    return _send_cat_html()
 
 
 @app.route("/api/cards")
@@ -343,7 +361,7 @@ def list_targets():
 
 @app.route("/")
 def index():
-    return send_file(str(BASE_DIR / "cat.html"))
+    return _send_cat_html()
 
 
 @app.route("/old.html")
