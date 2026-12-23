@@ -5,7 +5,7 @@ set "ANDROID_SDK_ROOT=%ANDROID_HOME%"
 set "JAVA_HOME="
 if exist "D:\jdk21\bin\java.exe" set "JAVA_HOME=D:\jdk21"
 if not defined JAVA_HOME if exist "D:\jdk-21\bin\java.exe" set "JAVA_HOME=D:\jdk-21"
-for /d %%D in ("C:\Program Files\Eclipse Adoptium\jdk-21*" "C:\Program Files\Java\jdk-21*" "%USERPROFILE%\.jdks\*21*") do if not defined JAVA_HOME if exist "%%~fD\bin\java.exe" set "JAVA_HOME=%%~fD"
+for /d %%D in ("D:\jdk-21*" "D:\jdk21*" "C:\Program Files\Eclipse Adoptium\jdk-21*" "C:\Program Files\Java\jdk-21*" "%USERPROFILE%\.jdks\*21*") do if not defined JAVA_HOME if exist "%%~fD\bin\java.exe" set "JAVA_HOME=%%~fD"
 if not defined JAVA_HOME (
   echo ============================================================
   echo  [!] JDK 21 not found.
@@ -36,3 +36,4 @@ if exist "app\build\outputs\apk\debug\app-debug.apk" (
   echo ============================================
 )
 pause
+
