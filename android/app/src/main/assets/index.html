@@ -1648,8 +1648,10 @@ body[data-season="winter"] .scene-shade{
         var steps = d.steps || [];
         var html = '<div class="agent-title">🧭 芽芽的五步（Agent 工作流）</div><div class="agent-steps">';
         html += steps.map(function(s){
-          var ISMAIN = /^[①②③④⑤]/.test(String(s).trim());
-          var x = String(s).replace(/\s+/g, ' ').trim();
+          var raw = String(s).replace(/\s+/g, ' ').trim();
+          var ISMAIN = /^[①②③④⑤]/.test(raw);
+          var mark = ISMAIN ? raw.charAt(0) : '';
+          var x = ISMAIN ? raw.slice(1).trim() : raw;
           x = x.replace(/\[([^\]]*)\]/g, function(m, inner){ return inner.replace(/['"\s]/g, '').replace(/,/g, '、'); });
           x = x.replace('cat 最高置信度', '小猫最高置信度');
           x = x.replace(/^拍照：[^ ]*(?:\s|$)/, '拍照：收到你刚才拍的照片 ');
@@ -1658,7 +1660,7 @@ body[data-season="winter"] .scene-shade{
             var zh = nm === 'make_report' ? '写下了一份探索报告（reports/explore-…md）' : (nm === 'add_to_dex' ? '点亮了图鉴里的小猫' : (nm === 'search_kb' ? '又查了一次知识库' : '执行了工具'));
             x = '工具：模型自己决定调用 ' + nm + ' → ' + zh;
           }
-          return '<div class="agent-line ' + (ISMAIN ? 'main' : 'sub') + '">' + esc(x) + '</div>';
+          return '<div class="agent-line ' + (ISMAIN ? 'main' : 'sub') + '">' + esc(ISMAIN ? mark + ' ' + x : x) + '</div>';
         }).join('');
         html += '</div>';
         var calls = d.toolCalls || [];
