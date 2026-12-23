@@ -333,7 +333,7 @@ python explore.py eval\images\cat_001.jpg 猫几岁了  # 决策B
 | CLS | 0 | 0 |
 | 传输大小 | 3021 KiB | **1885 KiB**（−37.6%） |
 
-> 注：上表为旧首页 index.html（Vite 版）的实测。**12.23 复测新版猫页（web/ 组件化版）**（Lighthouse 13.6，Mobile 模拟，单页加载）：**性能 82 分 / FCP 1.9 s / LCP 1.9 s / TBT 560 ms / CLS 0 / Speed Index 4.2 s**；gzip 后 340 KB → 201 KB（−41%）。
+> 注：上表为旧首页 index.html（Vite 版）的实测。**12.23 复测新版猫页（单文件 cat.html，组件化拆分前）**（Lighthouse 13.6，Mobile 模拟，单页加载）：**性能 82 分 / FCP 1.9 s / LCP 1.9 s / TBT 560 ms / CLS 0 / Speed Index 4.2 s**；gzip 后 340 KB → 201 KB（−41%）。；组件化 web/ 拆分后首次复测一度掉到 70 多（拆分后的 css/js 未开 gzip），12.23 晚已给 /web/ 文本资源加 gzip（index 22→5.9 KB、app.css 53→13 KB、main.js 48→12 KB），待复测
 
 > 说明：前端是 Vite 构建的单文件（3 MB），gzip 后 1.9 MB；压缩比 0.61，因内含大量 base64 图片。Lighthouse 量到的是首次内容绘制（原版 React 层），页面末尾的"交互增强层"脚本会再渲染一遍。
 

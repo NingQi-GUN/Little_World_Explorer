@@ -305,8 +305,29 @@ def _send_cat_html():
 @app.route("/web/")
 @app.route("/web/<path:filename>")
 def web_page(filename="index.html"):
-    """组件化新版前端（web/ 目录：index.html + css + js 模块 + assets）。"""
-    return send_from_directory(str(BASE_DIR / "web"), filename)
+    """组件化新版前端（web/ 目录：index.html + css + js 模块 + assets）。文本文件开 gzip。"""
+    import gzip as _gzip
+    import mimetypes
+    root = (BASE_DIR / "web").resolve()
+    fp = (root / filename).resolve()
+    try:
+        fp.relative_to(root)
+    except Exception:
+        return ("", 404)
+    if not fp.is_file():
+        return ("", 404)
+    if "gzip" in (request.headers.get("Accept-Encoding") or "") and fp.suffix in (".html", ".css", ".js", ".svg", ".json"):
+        gz = fp.with_name(fp.name + ".gz")
+        try:
+            if (not gz.exists()) or gz.stat().st_mtime < fp.stat().st_mtime:
+                gz.write_bytes(_gzip.compress(fp.read_bytes(), 9))
+            resp = send_file(str(gz), mimetype=mimetypes.guess_type(filename)[0] or "application/octet-stream")
+            resp.headers["Content-Encoding"] = "gzip"
+            resp.headers["Vary"] = "Accept-Encoding"
+            return resp
+        except Exception:
+            pass
+    return send_from_directory(str(root), filename)
 
 
 @app.route("/cat.html")
