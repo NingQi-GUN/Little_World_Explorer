@@ -258,7 +258,6 @@ python explore.py eval\images\cat_001.jpg 猫几岁了  # 决策B
 - **Agent 五步已进结果页**：故事下面有「🧭 看看芽芽的五步」按钮 → 把同一张照片 POST /api/explore → 列表显示 ①拍照 ②识别 ③检索 ④讲故事 ⑤工具，以及模型自己选择的工具名（	oolCalls）。
 - **离线预览**：`docs/小小探索家_今天遇见小猫了吗_预览版.html`（单文件，内嵌 30 卡与示例图，双击即可给队友看效果）。
 - **前端工程化（12.23）**：`web/` = `index.html`（21 KB 骨架，无内联 JS/CSS）+ `css/app.css` + `src/*.ts`（TypeScript 6.0.3，`tsconfig.json` + `_tools/build.mjs` 编译到 `js/`）+ `js/components/` 四个组件（`manualPages` 翻页手册、`agentSteps` 五步渲染、`sourceCards` 来源卡、`dexCards` 知识卡）+ `assets/`（4 张四季背景 webp、叶子 svg）。共享类型在 `src/types.ts`。
-- **3D 小猫（12.23 晚）**：首页「🧊 3D 小猫」→ three.js r170 渲染的绑骨小猫（开源 CC0 模型 Vuena/free-low-poly-animals-cc0，12 个动画，已注明来源）；可鼠标/手指拖拽旋转、点「转一圈」、点「打个招呼」播 `call` 动画并 TTS 说话。**按需加载**：点开才动态 import three.js（1.3 MB）与 glb（0.94 MB），不进首屏（Lighthouse 不受影响）。
 
 ## 7 测试与评测
 
@@ -337,7 +336,7 @@ python explore.py eval\images\cat_001.jpg 猫几岁了  # 决策B
 | CLS | 0 | 0 |
 | 传输大小 | 3021 KiB | **1885 KiB**（−37.6%） |
 
-> 注：上表为旧首页 index.html（Vite 版）的实测。**12.23 复测新版猫页（单文件 cat.html，组件化拆分前）**（Lighthouse 13.6，Mobile 模拟，单页加载）：**性能 82 分 / FCP 1.9 s / LCP 1.9 s / TBT 560 ms / CLS 0 / Speed Index 4.2 s**；gzip 后 340 KB → 201 KB（−41%）。；组件化 web/ 拆分后首次复测一度掉到 70 多（拆分后的 css/js 未开 gzip），12.23 晚已给 /web/ 文本资源加 gzip（index 22→5.9 KB、app.css 53→13 KB、main.js 48→12 KB），待复测
+> 注：上表为旧首页 index.html（Vite 版）的实测。**12.23 晚终版复测（web/ 组件化 + TypeScript + gzip + TBT 优化，Lighthouse Mobile）**：**性能 81 分 / FCP 1.8 s / LCP 1.8 s / TBT 580 ms / CLS 0 / Speed Index 4.6 s**。参照：拆分前单文件版 82 分（FCP 1.9 / TBT 560）；拆分后首测掉到 67–70，定位为 css/js 未 gzip + 启动重活延后到 FCP 之后（TBT 1680 ms）→ 加 gzip、启动螺旋降密限帧、loadCards 推迟到启动动画后 → 回到 81 分。
 
 > 说明：前端是 Vite 构建的单文件（3 MB），gzip 后 1.9 MB；压缩比 0.61，因内含大量 base64 图片。Lighthouse 量到的是首次内容绘制（原版 React 层），页面末尾的"交互增强层"脚本会再渲染一遍。
 
@@ -375,7 +374,7 @@ python explore.py eval\images\cat_001.jpg 猫几岁了  # 决策B
 - 正样本仍只有 3 只猫，泛化能力有限；
 - 负样本误认率 57.1%（8/14，含 3 张画像类；不含则 45.5%）：毛绒玩具、猫形蛋糕、白绒小狗背影，以及**画里的猫**——靠"我猜"档与不点亮图鉴兜住；
 - 故事生成 5.0 s 是延迟大头；
-- 首屏 FCP 1.9 s（12.23 Lighthouse，Mobile）已可接受，但 TBT 560 ms 仍偏高（19 个动画元素）；
+- 首屏 FCP 1.8 s（12.23 Lighthouse Mobile，性能 81 分）已可接受，但 TBT 580 ms 仍偏高（27 个动画元素）；
 - 安卓 APK 现为 12.23 构建（新猫页，debug 签名），已在华为平板真机实测：拍照 / 相册 / 横屏 / Agent 五步；iOS 未做；
 - 3 张画像类已按误认计入（8/14）；样本量 73 偏小；插画/屏幕翻拍等域外输入未单列评测。
 
