@@ -258,6 +258,7 @@ python explore.py eval\images\cat_001.jpg 猫几岁了  # 决策B
 - **Agent 五步已进结果页**：故事下面有「🧭 看看芽芽的五步」按钮 → 把同一张照片 POST /api/explore → 列表显示 ①拍照 ②识别 ③检索 ④讲故事 ⑤工具，以及模型自己选择的工具名（	oolCalls）。
 - **离线预览**：`docs/小小探索家_今天遇见小猫了吗_预览版.html`（单文件，内嵌 30 卡与示例图，双击即可给队友看效果）。
 - **前端工程化（12.23）**：`web/` = `index.html`（21 KB 骨架，无内联 JS/CSS）+ `css/app.css` + `src/*.ts`（TypeScript 6.0.3，`tsconfig.json` + `_tools/build.mjs` 编译到 `js/`）+ `js/components/` 四个组件（`manualPages` 翻页手册、`agentSteps` 五步渲染、`sourceCards` 来源卡、`dexCards` 知识卡）+ `assets/`（4 张四季背景 webp、叶子 svg）。共享类型在 `src/types.ts`。
+- **3D 小猫（12.23 晚）**：首页「🧊 3D 小猫」→ three.js r170 渲染的绑骨小猫（开源 CC0 模型 Vuena/free-low-poly-animals-cc0，12 个动画，已注明来源）；可鼠标/手指拖拽旋转、点「转一圈」、点「打个招呼」播 `call` 动画并 TTS 说话。**按需加载**：点开才动态 import three.js（1.3 MB）与 glb（0.94 MB），不进首屏（Lighthouse 不受影响）。
 
 ## 7 测试与评测
 

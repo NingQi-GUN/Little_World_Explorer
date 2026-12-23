@@ -1033,4 +1033,48 @@ import { dexCardHTML } from './components/dexCards.js';
         setTimeout(function () { var o = $('#opt-sample'); if (o)
             o.click(); }, 1900);
     }
+    // ---------- 3D 小猫（按需加载 three.js：不点不影响首屏） ----------
+    var cat3d = null;
+    async function openCat3D() {
+        var ov = $('#cat3d-overlay');
+        if (!ov)
+            return;
+        ov.hidden = false;
+        if (cat3d) {
+            try {
+                cat3d.resize();
+            }
+            catch (e) { }
+            return;
+        }
+        var tip = $('#cat3d-tip');
+        if (tip)
+            tip.textContent = '正在唤醒 3D 小猫…（第一次要下载 3D 引擎）';
+        try {
+            var mod = await import('./cat3d.js');
+            cat3d = await mod.createCat3D($('#cat3d-canvas'), function (text) { speak(text); });
+            if (tip)
+                tip.textContent = '用手指（或鼠标）拖一拖，看看小猫的另一面。';
+        }
+        catch (e) {
+            if (tip)
+                tip.textContent = '这台设备暂时跑不了 3D：' + ((e && e.message) || e);
+        }
+    }
+    var b3d = $('#btn-3d');
+    if (b3d)
+        b3d.addEventListener('click', openCat3D);
+    var c3d = $('#cat3d-close');
+    if (c3d)
+        c3d.addEventListener('click', function () { $('#cat3d-overlay').hidden = true; });
+    var s3d = $('#cat3d-spin');
+    if (s3d)
+        s3d.addEventListener('click', function () { if (cat3d)
+            cat3d.spin(); });
+    var h3d = $('#cat3d-hi');
+    if (h3d)
+        h3d.addEventListener('click', function () { if (cat3d)
+            cat3d.hi(); });
+    if (location.hash === '#3d')
+        setTimeout(openCat3D, 1700);
 })();

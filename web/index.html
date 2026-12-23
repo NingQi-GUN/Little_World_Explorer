@@ -99,6 +99,7 @@
         <button class="season ux-season-btn" data-season="winter" aria-pressed="false"><span class="e">❄️</span>冬 · 雾杉秘境</button>
       </div>
       <p class="hint">芽芽只研究小猫——拍到别的动物也能认出来，只是不讲它的故事。</p>
+      <div class="row" style="justify-content:center;margin-top:8px"><button class="btn small" id="btn-3d" type="button">🧊 3D 小猫</button></div>
       <span class="corner-fold" aria-hidden="true"></span>
     </div>
     <span class="hero-vine" aria-hidden="true">🍃🍃🍃</span>
@@ -219,6 +220,25 @@
 <div id="card-overlay" class="overlay" hidden>
   <div class="modal card-detail" id="card-detail"></div>
 </div>
+
+<!-- 3D 小猫：three.js + CC0 开源模型（Vuena / free-low-poly-animals-cc0） -->
+<div id="cat3d-overlay" class="overlay" hidden>
+  <div class="modal" id="cat3d-modal" style="width:min(92vw,760px);max-width:760px">
+    <button class="close" id="cat3d-close" type="button" aria-label="关闭">✕</button>
+    <h3>🧊 3D 小猫 · 转一圈看看</h3>
+    <div id="cat3d-stage" style="width:100%;height:min(50vh,400px);border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 35%, #f7fbe9, #dcefc8 72%, #c8e2b2)">
+      <canvas id="cat3d-canvas" style="display:block;width:100%;height:100%;touch-action:none;cursor:grab"></canvas>
+    </div>
+    <p class="sub" id="cat3d-tip" style="margin:8px 0 0">用手指（或鼠标）拖一拖，看看小猫的另一面。</p>
+    <div class="row" style="justify-content:center">
+      <button class="btn small" id="cat3d-spin" type="button">🔄 转一圈</button>
+      <button class="btn small primary" id="cat3d-hi" type="button">👋 打个招呼</button>
+    </div>
+  </div>
+</div>
+<script type="importmap">
+{"imports":{"three":"./js/vendor/three.module.js"}}
+</script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
