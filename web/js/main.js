@@ -50,10 +50,15 @@ import { dexCardHTML } from './components/dexCards.js';
         canvas.width = size * dpr;
         canvas.height = size * dpr;
         ctx.scale(dpr, dpr);
-        var raf = null, t0 = performance.now(), alive = true;
+        var raf = null, t0 = performance.now(), alive = true, lastDraw = 0;
         function frame(now) {
             if (!alive)
                 return;
+            if (now - lastDraw < 28) {
+                raf = requestAnimationFrame(frame);
+                return;
+            }
+            lastDraw = now;
             var t = (now - t0) / 1000;
             ctx.clearRect(0, 0, size, size);
             var c = size / 2, n = opts.dots || 110, spin = (opts.spin == null ? .8 : opts.spin);
@@ -1018,10 +1023,10 @@ import { dexCardHTML } from './components/dexCards.js';
         setTimeout(function () { if (b && b.parentNode)
             b.parentNode.removeChild(b); stopAllSpirals(); }, 650);
     }
-    startSpiral($('#boot-canvas'), { dots: 120, spin: 1.0, hue0: 120 });
+    startSpiral($('#boot-canvas'), { dots: 84, spin: 1.0, hue0: 120 });
     setTimeout(endBoot, 1500);
-    loadCards();
-    updateCount();
+    // 首屏之后（启动动画结束）再抓卡 + 渲染图鉴：把非关键活从 TBT 窗口里挪走
+    setTimeout(function () { loadCards(); updateCount(); }, 1600);
     if (location.hash === '#dex') {
         loadCards().then(function () { renderDex(); $('#dex-overlay').hidden = false; });
     }
