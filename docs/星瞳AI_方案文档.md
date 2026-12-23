@@ -330,6 +330,8 @@ python explore.py eval\images\cat_001.jpg 猫几岁了  # 决策B
 | CLS | 0 | 0 |
 | 传输大小 | 3021 KiB | **1885 KiB**（−37.6%） |
 
+> 注：7.7 的 Lighthouse 数据是旧首页 index.html（Vite 版）的实测；新版猫页 cat.html 只做了 gzip 体积实测（340 KB → 201 KB，−41%），尚未重跑 Lighthouse。
+
 > 说明：前端是 Vite 构建的单文件（3 MB），gzip 后 1.9 MB；压缩比 0.61，因内含大量 base64 图片。Lighthouse 量到的是首次内容绘制（原版 React 层），页面末尾的"交互增强层"脚本会再渲染一遍。
 
 ### 7.8 失败路径
