@@ -1645,8 +1645,15 @@ body[data-season="winter"] .scene-shade{
         var steps = d.steps || [];
         var html = '<div class="agent-title">🧭 芽芽的五步（Agent 工作流）</div><ol class="agent-steps">';
         html += steps.map(function(s){
-          var x = String(s).replace(/\s+/g, ' ').replace(/^[①②③④⑤]\s*/, '').replace('cat 最高置信度', '小猫最高置信度');
+          var x = String(s).replace(/\s+/g, ' ').trim().replace(/^[①②③④⑤]\s*/, '');
+          x = x.replace(/\[([^\]]*)\]/g, function(m, inner){ return inner.replace(/['"\s]/g, '').replace(/,/g, '、'); });
+          x = x.replace('cat 最高置信度', '小猫最高置信度');
           x = x.replace(/^拍照：[^ ]*(?:\s|$)/, '拍照：收到你刚才拍的照片 ');
+          if (x.indexOf('工具：') === 0) {
+            var nm = x.slice(3).split(' ')[0];
+            var zh = nm === 'make_report' ? '写下了一份探索报告（reports/explore-…md）' : (nm === 'add_to_dex' ? '点亮了图鉴里的小猫' : (nm === 'search_kb' ? '又查了一次知识库' : '执行了工具'));
+            x = '工具：模型自己决定调用 ' + nm + ' → ' + zh;
+          }
           return '<li>' + esc(x) + '</li>';
         }).join('');
         html += '</ol>';

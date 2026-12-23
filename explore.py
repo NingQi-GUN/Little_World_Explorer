@@ -45,7 +45,7 @@ def explore_steps(image_path, question=None):
         steps.append("   【决策A】看不清 → 请孩子再拍一张（不猜、不编）")
         return {"steps": steps, "decision": "A", "conf": conf, "tier": tier, "cards": [], "story": None}
 
-    cards = search(question or "小猫 猫 特点")
+    cards = search(question or "小猫 动物")  # 与 get_glm_story 的检索词一致：命中里必然含实际出处
     steps.append("③ 检索：命中 %d 条 %s" % (len(cards), [c["id"] for c in cards] or "-"))
     if not cards:
         steps.append("   【决策B】查不到 → 承认不知道，并记入待查清单")
