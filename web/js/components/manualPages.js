@@ -50,4 +50,4 @@ export const MANUAL_PAGES = [
       <p class="mp-desc" style="text-align:center">带上好奇心，和芽芽一起出发。<br>看见小猫，先安静地观察，再拍下它。</p>
       <button class="mp-start" type="button" data-manual-start>开始寻宝 →</button>
     </div>`
-  ];
+];
