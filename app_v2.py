@@ -169,6 +169,11 @@ def recognize():
 
         try:
             results = model(str(save_path), conf=0.15)
+            try:
+                # 12.24 双尺度：640 认不出的猫，1280 往往能认出来（修复"猫认成狗"）
+                results_hi = model(str(save_path), conf=0.15, imgsz=1280)
+            except Exception:
+                results_hi = None
         except Exception as e:
             app.logger.error("YOLO 推理失败: " + str(e))
             return jsonify({
@@ -178,12 +183,18 @@ def recognize():
 
         objects = []
         labels_in_order = []
-        for box in results[0].boxes:
-            raw = model.names[int(box.cls)]
-            if raw in KID_WHITELIST:
-                cn = KID_WHITELIST[raw]
-                labels_in_order.append(cn)
-                objects.append({"label": cn, "confidence": round(float(box.conf), 3)})
+        _best = {}
+        for _r in ([results[0]] + ([results_hi[0]] if results_hi is not None else [])):
+            for box in _r.boxes:
+                raw = model.names[int(box.cls)]
+                if raw in KID_WHITELIST:
+                    cn = KID_WHITELIST[raw]
+                    c = float(box.conf)
+                    if c > _best.get(cn, -1.0):
+                        _best[cn] = c
+        for cn, c in sorted(_best.items(), key=lambda kv: -kv[1]):
+            labels_in_order.append(cn)
+            objects.append({"label": cn, "confidence": round(c, 3)})
 
         unique_objects = []
         seen_labels = set()

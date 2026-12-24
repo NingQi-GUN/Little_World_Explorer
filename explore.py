@@ -20,11 +20,13 @@ GUESS = 0.40        # 0.40–0.80 用"我猜"，不点亮；<0.40 认怂
 
 
 def max_cat_conf(image_path):
-    results = app_v2.model(str(image_path), conf=CONF_FLOOR)
+    """640 + 1280 双尺度各跑一遍，取 cat 置信度最大值（12.24：修复猫被认成狗）。"""
     conf = 0.0
-    for box in results[0].boxes:
-        if app_v2.model.names[int(box.cls)] == "cat":
-            conf = max(conf, float(box.conf))
+    for kw in ({}, {"imgsz": 1280}):
+        results = app_v2.model(str(image_path), conf=CONF_FLOOR, **kw)
+        for box in results[0].boxes:
+            if app_v2.model.names[int(box.cls)] == "cat":
+                conf = max(conf, float(box.conf))
     return round(conf, 3)
 
 
