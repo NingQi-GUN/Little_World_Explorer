@@ -255,7 +255,7 @@ python explore.py eval\images\cat_001.jpg 猫几岁了  # 决策B
 - **追问**：3 个随机问题气泡（优先未点亮）+「🔄 换一批」+ 输入框；回答带来源；答不了说"我还不知道"。
 - **知识卡图鉴**：30 张卡，**未点亮也显示题目**（灰色），点亮变绿；点开看孩子版解释、原文、来源与置信度；可清空记录（0/30 起步）。
 - **语音**：浏览器/系统 TTS，只读故事与回答正文，不念编号。
-- **Agent 五步已进结果页**：故事下面有「🧭 看看芽芽的五步」按钮 → 把同一张照片 POST /api/explore → 列表显示 ①拍照 ②识别 ③检索 ④讲故事 ⑤工具，以及模型自己选择的工具名（	oolCalls）。
+- **Agent 五步已进结果页**：故事下面有「🧭 看看八条的五步」按钮 → 把同一张照片 POST /api/explore → 列表显示 ①拍照 ②识别 ③检索 ④讲故事 ⑤工具，以及模型自己选择的工具名（	oolCalls）。
 - **离线预览**：`docs/小小探索家_今天遇见小猫了吗_预览版.html`（单文件，内嵌 30 卡与示例图，双击即可给队友看效果）。
 - **前端工程化（12.23）**：`web/` = `index.html`（21 KB 骨架，无内联 JS/CSS）+ `css/app.css` + `src/*.ts`（TypeScript 6.0.3，`tsconfig.json` + `_tools/build.mjs` 编译到 `js/`）+ `js/components/` 四个组件（`manualPages` 翻页手册、`agentSteps` 五步渲染、`sourceCards` 来源卡、`dexCards` 知识卡）+ `assets/`（4 张四季背景 webp、叶子 svg）。共享类型在 `src/types.ts`。
 

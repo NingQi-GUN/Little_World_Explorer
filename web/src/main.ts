@@ -294,7 +294,7 @@ import { dexCardHTML } from './components/dexCards.js';
       sourceBlockHTML(story.sources, cardById, esc) +
       ((story.funFacts && story.funFacts.length)
         ? '<div class="facts">' + story.funFacts.map(function(f){ return '<div class="f">✦ ' + esc(f) + '</div>'; }).join('') + '</div>' : '') +
-      '<div class="agent-zone"><button class="btn small" id="btn-agent">🧭 看看芽芽的五步</button><div id="agent-box" hidden></div></div>' +
+      '<div class="agent-zone"><button class="btn small" id="btn-agent">🧭 看看八条的五步</button><div id="agent-box" hidden></div></div>' +
       '<div class="row"><button class="btn primary" id="btn-run">🤔 我再问问</button>' +
       '<button class="btn" id="btn-again">📷 再拍一张</button>' +
       '<button class="btn ghost" id="btn-home2">🏠 回首页</button></div>' +
@@ -319,14 +319,14 @@ import { dexCardHTML } from './components/dexCards.js';
     var box = $('#agent-box'); if (!box) return;
     box.hidden = false;
     if (!lastFile) { box.innerHTML = '<div class="agent-note">照片已经不在内存里了，重新拍一张再看～</div>'; return; }
-    box.innerHTML = '<div class="agent-note">🧭 芽芽正在一步一步想…</div>';
+    box.innerHTML = '<div class="agent-note">🧭 八条正在一步一步想…</div>';
     var fd = new FormData();
     fd.append('image', lastFile, lastFile.name || 'photo.jpg');
     fetch(API + '/api/explore', { method:'POST', body: fd })
       .then(function(r){ if (!r.ok) throw new Error('bad'); return r.json(); })
       .then(function(d){
         var steps = d.steps || [];
-        var html = '<div class="agent-title">🧭 芽芽的五步（Agent 工作流）</div><div class="agent-steps">';
+        var html = '<div class="agent-title">🧭 八条的五步（Agent 工作流）</div><div class="agent-steps">';
         html += steps.map(function(s){ return agentStepLine(s, esc); }).join('');
         html += '</div>';
         var calls = d.toolCalls || [];
@@ -376,7 +376,7 @@ import { dexCardHTML } from './components/dexCards.js';
     if (askBusy) return;
     askBusy = true;
     var box = $('#answer-box'); if (!box) { renderAskArea(); box = $('#answer-box'); }
-    box.innerHTML = '<div class="answer"><p>芽芽正在翻小卡片… 🔍</p></div>';
+    box.innerHTML = '<div class="answer"><p>八条正在翻小卡片… 🔍</p></div>';
     fetch(API + '/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q }) })
       .then(function(r){ if (!r.ok) throw new Error('服务没有回应'); return r.json(); })
       .then(function(a){
@@ -387,14 +387,14 @@ import { dexCardHTML } from './components/dexCards.js';
         }
         lightSources(a.sources || []);
         lastAskText = (a.title || '') + '。' + (a.paragraphs || []).join('');
-        box.innerHTML = '<div class="answer"><h4>' + esc(a.title || '芽芽说') + '</h4>' +
+        box.innerHTML = '<div class="answer"><h4>' + esc(a.title || '八条说') + '</h4>' +
           (a.paragraphs || []).map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('') +
           sourceBlockHTML(a.sources || [], cardById, esc) +
           '<div class="row"><button class="btn small" id="btn-replay-ans">🔊 再听一遍</button></div></div>';
         speak(lastAskText);
         var rb = $('#btn-replay-ans'); if (rb) rb.addEventListener('click', function(){ speak(lastAskText); });
       })
-      .catch(function(e){ box.innerHTML = '<div class="answer"><p>芽芽走神了：' + esc(e.message || '网络开小差了') + '</p></div>'; })
+      .catch(function(e){ box.innerHTML = '<div class="answer"><p>八条走神了：' + esc(e.message || '网络开小差了') + '</p></div>'; })
       .finally(function(){ askBusy = false; });
   }
 
