@@ -3,9 +3,9 @@ export const MANUAL_PAGES: string[] = [
     `<div class="manual-page__paper mp-cover">
       <span class="mp-cover__badge">🐾 小猫的秘密</span>
       <div class="mp-cover__orb">📖</div>
-      <p class="mp-cover__kicker">芽芽的玩法手册 · 翻一翻</p>
+      <p class="mp-cover__kicker">小侦探的玩法手册 · 翻一翻</p>
       <h4 class="mp-cover__title">玩法小手册</h4>
-      <p class="mp-cover__tag">带上好奇心，和芽芽一起出发。<br>学会三步，就能认识身边的小猫。</p>
+      <p class="mp-cover__tag">带上好奇心，和小侦探一起出发。<br>学会三步，就能认识身边的小猫。</p>
       <span class="mp-cover__hint">轻轻翻页 · 小猫侦探出发</span>
     </div>`,
     `<div class="manual-page__paper">
@@ -35,7 +35,7 @@ export const MANUAL_PAGES: string[] = [
     `<div class="manual-page__paper">
       <div class="mp-head"><span>玩法小手册</span><span>04 / 05</span></div>
       <h4 class="mp-title" style="margin-top:15px">出发前的小约定</h4>
-      <p class="mp-desc">和芽芽一起，把好奇心和温柔都带上。</p>
+      <p class="mp-desc">和小侦探一起，把好奇心和温柔都带上。</p>
       <ul class="mp-list">
         <li><span class="ico">👣</span><span><b>和大人一起出发</b>，慢慢走、仔细看。</span></li>
         <li><span class="ico">🤫</span><span><b>不追、不吓、不打扰</b>，只用镜头和眼睛记录。</span></li>
@@ -47,7 +47,7 @@ export const MANUAL_PAGES: string[] = [
       <div class="mp-art" style="--c1:#a9df9a;--c2:#f0fae8;margin-top:13px"><span class="mp-art__emoji">🐱</span><span class="mp-art__spark a">✦</span><span class="mp-art__spark b">✦</span></div>
       <span class="mp-step" style="background:#e8f8df;color:#3d6231;align-self:center">准备好了吗？</span>
       <h4 class="mp-title" style="align-self:center;text-align:center">去向小猫打个招呼吧</h4>
-      <p class="mp-desc" style="text-align:center">带上好奇心，和芽芽一起出发。<br>看见小猫，先安静地观察，再拍下它。</p>
+      <p class="mp-desc" style="text-align:center">带上好奇心，和小侦探一起出发。<br>看见小猫，先安静地观察，再拍下它。</p>
       <button class="mp-start" type="button" data-manual-start>开始寻宝 →</button>
     </div>`
   ];

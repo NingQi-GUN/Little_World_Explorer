@@ -108,7 +108,7 @@ export async function createCat3D(canvas: HTMLCanvasElement, say: (text: string)
     spin: function () { targetRot += Math.PI * 2; },
     hi: function () {
       play('call', true);
-      say('喵～我是芽芽！你看，我可以转过去让你看另一面啦。');
+      say('喵～我是小侦探！你看，我可以转过去让你看另一面啦。');
     },
     resize: resize
   };
