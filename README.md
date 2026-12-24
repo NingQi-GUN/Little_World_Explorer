@@ -28,7 +28,7 @@
 | 生成 | 智谱 GLM-4-flash（免费额度） |
 | 检索 | 自写关键词 + 二字组合打分（30 张卡规模下 BM25/向量收益很低） |
 | 后端 | Flask 3 + flask-cors |
-| 前端 | **单文件 `cat.html`（只做猫的探索页）**：书页式首页、四季主题飘叶、翻页手册、彩色螺旋启动动画、三种上传方式、识别动画、故事+来源、追问、语音、30 张知识卡图鉴；旧的 27 任务页保留在 `/old.html` |
+| 前端 | **组件化新版 `web/`（TypeScript + ES Modules）**：毛玻璃首页 + 站酷快乐体标题、四季主色、6 只豆包 AI 卡通猫吉祥物（点击 / 回首页换一只）、翻页手册、彩色螺旋启动动画、三种上传方式、识别动画、故事+来源、追问、语音、30 张知识卡图鉴 |
 | 安卓 | WebView 壳，复用同一份前端与后端（见 [android/README.md](android/README.md)） |
 
 ## 🚀 快速开始
@@ -48,7 +48,7 @@ python app_v2.py
 
 | 数字 | 值 | 口径 |
 |---|---|---|
-| 准确率 | **86.4%**（51/59） | 正样本"画面里有小猫"比例，`conf=0.15`，73 张评测集 |
+| 准确率 | **98.3%**（58/59） | 正样本"画面里有小猫"比例，`conf=0.15`，640+1280 双尺度，73 张评测集 |
 | 合格率 | **96.7%**（29/30） | 30 条故事人工评分，合格线 ≥4 分，平均 4.73 |
 | 延迟 | **5.8 s** | 端到端均值（识别 0.1–0.2 s，故事 5.0 s） |
 | 成本 | **0 元/次** | glm-4-flash 免费；435 tokens/次 |
@@ -66,8 +66,9 @@ rag.py             检索（关键词 + 二字组合）
 kb/facts.json      30 张猫知识卡（id/topic/fact/kid/keywords/source/confidence）
 tools.py           三个工具 + 模型决策 + dispatch
 explore.py         五步骨架 + 两个决策点（CLI 与 /api/explore 共用）
-cat.html           新前端（只做猫，单文件）；「/」直接指向它
-index.html         旧版 27 任务首页（保留在 /old.html）；index.html.gz 预压缩版
+web/               新版前端（TypeScript 源码 web/src，编译产物 web/js）
+                   index.html + css/app.css + assets/（场景/吉祥物/字体）+ vendor/（three.js）
+cat.html / index.html   旧版，已移到 备份/（不在运行路径）
 eval/              评测集、标签、基线与全部评测脚本
 docs/              方案文档（docx/md）、大纲、答辩 PPT、视频脚本
 android/           WebView 壳工程
@@ -78,7 +79,7 @@ dex.json           图鉴计数（工具产出）
 ## 📱 安卓版
 
 `android/` 目录是 WebView 壳 + 原生相机/相册/系统语音播报，业务与 Web 版共用。
-注意：改前端（`cat.html`）后需先 `python android/tools/sync_web_assets.py` 再重新打包；该脚本会把 `cat.html` 同步成 `assets/index.html` 并注入 `native-bridge.js`。
+注意：安卓 assets/index.html 由 `scripts/make_android_html.py` 从 web/ 生成（内联 CSS/JS/字体/图片 + 注入 native-bridge.js）；改 web/src/*.ts 后先 `node web/_tools/build.mjs`，再运行该脚本，最后 `gradlew assembleDebug`。
 
 ## 📱 不想装 APK？
 
