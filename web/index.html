@@ -19,12 +19,13 @@ body, button, input, select, textarea, .btn, .chip, .season, .speech, .clue,
 .ux-moose-btn, .ux-shine-btn, .ux-season-btn {
   font-family: "YouYuan", "幼圆", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-.title { font-family: "STXingkai", "华文行楷", "STKaiti", "KaiTi", "楷体", serif !important; letter-spacing: 4px !important; }
+.title { font-family: "STXingkai", "华文行楷", "STKaiti", "KaiTi", "楷体", serif !important; font-weight: 400 !important; letter-spacing: 6px !important; text-shadow: 0 1px 0 #fff, 0 6px 10px rgba(20,40,30,.10) !important; }
+.title .ch { color: #4a4a44 !important; text-shadow: 0 1px 0 #fff, 0 6px 10px rgba(20,40,30,.10) !important; }
 
-body[data-season="spring"] { --c-main:#66c98a; --c-main2:#b3ecc4; --c-deep:#2f9e5b; --c-hot:#2fa866; }
-body[data-season="summer"] { --c-main:#ff8fb5; --c-main2:#ffc6da; --c-deep:#e0558c; --c-hot:#ff5c9e; }
-body[data-season="autumn"] { --c-main:#ffb15c; --c-main2:#ffd7a6; --c-deep:#e07a1f; --c-hot:#ff8f2e; }
-body[data-season="winter"] { --c-main:#66c7ff; --c-main2:#bfe6ff; --c-deep:#2a92d6; --c-hot:#43aef5; }
+body[data-season="spring"] { --c-main:#66c98a; --c-main2:#b3ecc4; --c-deep:#2f9e5b; --c-hot:#45b07a; }
+body[data-season="summer"] { --c-main:#ff8fb5; --c-main2:#ffc6da; --c-deep:#e0558c; --c-hot:#ff7fae; }
+body[data-season="autumn"] { --c-main:#ffb15c; --c-main2:#ffd7a6; --c-deep:#e07a1f; --c-hot:#ff9a3c; }
+body[data-season="winter"] { --c-main:#66c7ff; --c-main2:#bfe6ff; --c-deep:#2a92d6; --c-hot:#4fb3f0; }
 
 /* card：半透明毛玻璃，露出后面的树 */
 .hero {
@@ -37,7 +38,6 @@ body[data-season="winter"] { --c-main:#66c7ff; --c-main2:#bfe6ff; --c-deep:#2a92
 .hero::after { display: none !important; }
 
 /* title：只有“小猫”用季节色，其余黑色 */
-.title .ch { color: #1c1c1c !important; }
 .title .ch.hot { color: var(--c-hot) !important; }
 .brush path { stroke: var(--c-main) !important; }
 
@@ -138,8 +138,8 @@ body[data-season="winter"] { --c-main:#66c7ff; --c-main2:#bfe6ff; --c-deep:#2a92
   <section id="view-home" class="view">
     <div class="hero">
       <span class="ribbon">小猫の 30 个秘密</span>
-      <span class="badge-line">🌼 芽芽的寻宝地图 · 小猫的秘密</span>
-      <div><span class="mascot" aria-hidden="true"><img class="mascot-img" src="assets/mascot/orange.webp" alt=""></span><span class="speech">吱呀，我是芽芽！一起去找小猫吧！</span></div>
+      <span class="badge-line">🌼 小小探索家的寻宝地图 · 小猫的秘密</span>
+      <div><span class="mascot" aria-hidden="true"><img class="mascot-img" src="assets/mascot/orange.webp" alt=""></span><span class="speech">吱呀，我是小橘！一起去找小猫吧！</span></div>
       <h1 id="hero-title" class="title" data-text="今天遇见小猫了吗？">今天遇见小猫了吗？</h1>
       <svg class="brush" viewBox="0 0 340 18" preserveAspectRatio="none" aria-hidden="true">
         <path d="M6 11 C 70 5, 140 15, 172 9 S 272 5, 334 11"/>
@@ -218,7 +218,7 @@ body[data-season="winter"] { --c-main:#66c7ff; --c-main2:#bfe6ff; --c-deep:#2a92
 <div id="upload-overlay" class="overlay" hidden>
   <div class="modal upload-modal" style="width:min(760px,100%)">
     <button class="close" id="upload-close">✕</button>
-    <h3>🌿 怎么把小猫给芽芽看？</h3>
+    <h3>🌿 怎么把小猫给小侦探看？</h3>
     <p class="sub" style="margin:0">三种方式，选一种就行。</p>
     <div class="upload-opts">
       <button class="opt" id="opt-camera"><span class="ico">📷</span><b>拍一张</b><small>打开摄像头，现场拍到小猫</small></button>
