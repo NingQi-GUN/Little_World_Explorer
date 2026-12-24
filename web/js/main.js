@@ -1030,6 +1030,19 @@ import { dexCardHTML } from './components/dexCards.js';
     if (location.hash === '#dex') {
         loadCards().then(function () { renderDex(); $('#dex-overlay').hidden = false; });
     }
+    // 吉祥物：点一下换一个猫咪姿势（站 / 趴 / 生气）
+    (function () {
+        var m = document.querySelector('.mascot');
+        if (!m)
+            return;
+        var poses = ['cat-stand.png', 'cat-rest.png', 'cat-angry.png'];
+        var pi = 0;
+        m.style.cursor = 'pointer';
+        m.addEventListener('click', function () { pi = (pi + 1) % poses.length; var im = m.querySelector('.mascot-img'); if (im)
+            im.src = 'assets/mascot/' + poses[pi]; });
+    })();
+    if (location.hash.indexOf('#season-') === 0)
+        setSeason(location.hash.slice(8));
     // 调试/截图用： #upload 直接弹上传方式；#demo 自动点「随机示例照片」走一遍识别
     if (location.hash === '#upload') {
         $('#upload-overlay').hidden = false;

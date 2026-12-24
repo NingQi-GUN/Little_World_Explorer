@@ -7,6 +7,89 @@
 <meta name="theme-color" content="#133c2b">
 <title>今天遇见小猫了吗？ · 小小探索家</title>
 <link rel="stylesheet" href="css/app.css">
+
+<style id="candy-ui">
+/* ============================================================
+   12.24 可爱儿童风（覆盖层）
+   字体：标题 华文琥珀 / 其他 幼圆 —— 圆润、像绘本
+   每个季节一套主色：开始寻宝 / 翻页手册 / 四季按钮 / 标题字
+   卡片半透明毛玻璃：背后的四季树林透出来
+   ============================================================ */
+body, button, input, select, textarea, .btn, .chip, .season, .speech, .clue,
+.ux-moose-btn, .ux-shine-btn, .ux-season-btn {
+  font-family: "YouYuan", "幼圆", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.title { font-family: "STHupo", "华文琥珀", "YouYuan", "幼圆", sans-serif !important; letter-spacing: 5px !important; }
+
+body[data-season="spring"] { --c-main:#ff8fab; --c-main2:#ffc2d1; --c-deep:#e0588a; --c-sec:#7ad48e; --c-sec2:#b4ebc0; --c-title:#2b8a57; --c-hot:#ff5c9a; }
+body[data-season="summer"] { --c-main:#38b6ff; --c-main2:#9ad9ff; --c-deep:#1c86c8; --c-sec:#ffd43b; --c-sec2:#fff0a6; --c-title:#1a78b5; --c-hot:#f08c00; }
+body[data-season="autumn"] { --c-main:#ff9a4d; --c-main2:#ffc48a; --c-deep:#d9651e; --c-sec:#ffd23f; --c-sec2:#ffe89a; --c-title:#c24a12; --c-hot:#e8590c; }
+body[data-season="winter"] { --c-main:#7c96ff; --c-main2:#bcc9ff; --c-deep:#5468d4; --c-sec:#74c8e8; --c-sec2:#c3ecf8; --c-title:#3c55a8; --c-hot:#6b7bff; }
+
+/* card：半透明毛玻璃，露出后面的树 */
+.hero {
+  background: linear-gradient(180deg, rgba(255,255,255,.58), rgba(255,255,255,.36)) !important;
+  -webkit-backdrop-filter: blur(9px) saturate(1.05);
+  backdrop-filter: blur(9px) saturate(1.05);
+  border: 1.5px solid rgba(255,255,255,.78) !important;
+  box-shadow: 0 26px 60px rgba(24,50,36,.28), inset 0 0 0 6px rgba(255,255,255,.32), inset 0 0 0 7px rgba(255,255,255,.55) !important;
+}
+.hero::after { display: none !important; }
+
+/* title：按季节换字色 */
+.title .ch { color: var(--c-title) !important; }
+.title .ch.hot { color: var(--c-hot) !important; }
+.brush path { stroke: var(--c-main) !important; }
+
+/* CTA：开始寻宝 = 当季主色 / 翻页手册 = 白底彩边 */
+#btn-start {
+  background: linear-gradient(180deg, var(--c-main2) 0%, var(--c-main) 100%) !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 8px 0 var(--c-deep), 0 14px 24px rgba(0,0,0,.16) !important;
+  text-shadow: none !important;
+  color: #fff !important;
+}
+#btn-manual {
+  background: #fff !important;
+  color: var(--c-deep) !important;
+  border: 2.5px solid var(--c-main) !important;
+  box-shadow: 0 6px 0 rgba(0,0,0,.08), 0 10px 20px rgba(0,0,0,.12) !important;
+}
+
+/* 四季按钮：每个季节有自己的颜色 */
+.seasons .ux-season-btn {
+  border-radius: 999px !important;
+  border: 2px solid transparent !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  text-transform: none !important;
+  font-weight: 700;
+  transition: transform .15s ease, box-shadow .2s ease !important;
+}
+.seasons .ux-season-btn[data-season="spring"] { background: linear-gradient(180deg,#ffc2d1,#ff8fab) !important; }
+.seasons .ux-season-btn[data-season="summer"] { background: linear-gradient(180deg,#9ad9ff,#38b6ff) !important; }
+.seasons .ux-season-btn[data-season="autumn"] { background: linear-gradient(180deg,#ffc48a,#ff9a4d) !important; }
+.seasons .ux-season-btn[data-season="winter"] { background: linear-gradient(180deg,#bcc9ff,#7c96ff) !important; }
+.seasons .ux-season-btn:hover { transform: translateY(-2px); }
+.seasons .ux-season-btn.active { background: #fff !important; box-shadow: 0 0 0 3px rgba(255,255,255,.55), 0 8px 16px rgba(0,0,0,.16) !important; }
+.seasons .ux-season-btn[data-season="spring"].active { color: #e0588a !important; border-color: #ff8fab !important; }
+.seasons .ux-season-btn[data-season="summer"].active { color: #1c86c8 !important; border-color: #38b6ff !important; }
+.seasons .ux-season-btn[data-season="autumn"].active { color: #d9651e !important; border-color: #ff9a4d !important; }
+.seasons .ux-season-btn[data-season="winter"].active { color: #5468d4 !important; border-color: #7c96ff !important; }
+
+/* 书签丝带 / 徽标，跟着季节色 */
+.ribbon { background: linear-gradient(180deg, var(--c-main) 0%, var(--c-deep) 100%) !important; }
+.badge-line { border-color: var(--c-main2) !important; color: var(--c-deep) !important; background: rgba(255,255,255,.65) !important; }
+.clue { color: #3c4b43 !important; }
+
+/* 吉祥物：换成用户给的猫咪贴纸 */
+.mascot { font-size: 0 !important; padding: 0 !important; }
+.mascot-img { display: block; width: clamp(88px, 10.5vw, 120px); height: auto; }
+.mascot { cursor: pointer; }
+</style>
+<style id="candy-reduced">
+@media (prefers-reduced-motion: reduce){ .title .ch { opacity:1 !important; animation:none !important; } }
+</style>
 </head>
 <body data-season="spring">
 
@@ -39,7 +122,7 @@
 </div>
 
 <header class="top">
-  <div class="brand">🌱 小小探索家 · 星瞳AI<small>LITTLE WORLD EXPLORER</small></div>
+  <div class="brand">🌱 小小探索家 · 星瞳AI<small>ちいさな せかいの ぼうけん</small></div>
   <div class="top-actions">
     <button id="btn-dex" class="chip">📖 我的知识卡 <b id="dex-count">0/30</b></button>
     <button id="btn-sound" class="chip">🔊 声音开</button>
@@ -56,9 +139,9 @@
   <!-- 主页面 -->
   <section id="view-home" class="view">
     <div class="hero">
-      <span class="ribbon">只研究小猫 · 30 个秘密</span>
+      <span class="ribbon">小猫的 30 个秘密</span>
       <span class="badge-line">🌼 芽芽的寻宝地图 · 小猫的秘密</span>
-      <div><span class="mascot" aria-hidden="true">🐱</span><span class="speech">吱呀，我是芽芽！一起去找小猫吧～</span></div>
+      <div><span class="mascot" aria-hidden="true"><img class="mascot-img" src="assets/mascot/cat-stand.png" alt=""></span><span class="speech">吱呀，我是芽芽！一起去找小猫吧～</span></div>
       <h1 id="hero-title" class="title" data-text="今天遇见小猫了吗？">今天遇见小猫了吗？</h1>
       <svg class="brush" viewBox="0 0 340 18" preserveAspectRatio="none" aria-hidden="true">
         <path d="M6 11 C 70 5, 140 15, 172 9 S 272 5, 334 11"/>
@@ -98,7 +181,6 @@
         <button class="season ux-season-btn" data-season="autumn" aria-pressed="false"><span class="e">🍁</span>秋 · 枫火秋声</button>
         <button class="season ux-season-btn" data-season="winter" aria-pressed="false"><span class="e">❄️</span>冬 · 雾杉秘境</button>
       </div>
-      <p class="hint">芽芽只研究小猫——拍到别的动物也能认出来，只是不讲它的故事。</p>
       <!-- 3D 入口暂时隐藏：等更写实的模型（当前 low-poly 猫效果不佳，用户否决 12.23） -->
       <span class="corner-fold" aria-hidden="true"></span>
     </div>
